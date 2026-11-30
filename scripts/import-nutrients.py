@@ -72,7 +72,7 @@ if __name__=='__main__':
                     return matches[0]
                 keys=[
                     pick(lambda v:v.startswith('energie,reglementue') and 'kcal' in v),
-                    pick(lambda v:v.startswith('proteines,nx') and '100g' in v),
+                    pick(lambda v:v.startswith('proteines,nxfacteurdejones') and '100g' in v),
                     pick(lambda v:v.startswith('lipides(') and '100g' in v),
                     pick(lambda v:v.startswith('fibresalimentaires(') and '100g' in v),
                     pick(lambda v:v.startswith('selchloruredesodium(') and '100g' in v),
