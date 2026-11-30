@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('all seven source assets fit the Autopilot limit; script order preserved',()=>{
  const html=read('index.html');
- const paths=['index.html','styles/base.css','styles/components.css','styles/guide.css','js/storage.js','js/food.js','js/ciqual.js','js/app.js','js/food-init.js','js/chef-recipes.js','js/chef-ui.js','js/culinary-library.js','js/off-data.js','js/off-ui.js','js/guide.js','js/studio-ui.js','styles/food.css','styles/studio.css','styles/studio-components.css'];
+ const paths=['index.html','styles/base.css','styles/components.css','styles/guide.css','js/storage.js','js/food.js','js/ciqual.js','js/app.js','js/food-init.js','js/chef-recipes.js','js/chef-ui.js','js/culinary-library.js','js/off-data.js','js/off-ui.js','js/guide.js','js/studio-ui.js','js/discovery.js','js/glycemic.js','styles/discovery.css','styles/food.css','styles/studio.css','styles/studio-components.css'];
  for(const p of paths)assert.ok(Buffer.byteLength(read(p))<=8000,p);
  assert.deepEqual([...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]),paths.filter(p=>p.endsWith('.js')));
  for(const p of paths.slice(1,4))assert.ok(html.includes('href="'+p+'"'));
@@ -136,3 +136,5 @@ test('shopping list excludes only exact normalized pantry names',()=>{
  assert.equal(vm.runInContext("chefShopping([{name:'Pomme épluchée'},{name:'Farine de riz'}],['pomme epluchee']).length",ctx),1);
  assert.equal(vm.runInContext("chefShopping([{name:'Farine de riz'}],['farine']).length",ctx),1);
 });
+
+test('glycemic rating requires a matching documented source and handles thresholds',()=>{const c=vm.createContext({});new vm.Script(read('js/glycemic.js')).runInContext(c);const run=s=>vm.runInContext(s,c);assert.equal(run("glycemicRating(55,20,true,'study').gl"),11);assert.equal(run("glycemicRating(55,20,true,'study').giClass"),'Faible');assert.equal(run("glycemicRating(56,20,true,'study').giClass"),'Modéré');assert.equal(run("glycemicRating(70,30,true,'study').glClass"),'Élevée');assert.equal(run("glycemicRating(50,20,true,'study').glClass"),'Faible');assert.equal(run("glycemicRating(50,20,false,'study')"),null);assert.equal(run("glycemicRating(50,20,true,'')"),null);assert.equal(run("glycemicRating(NaN,20,true,'study')"),null);assert.equal(run("glycemicRating(50,-1,true,'study')"),null);});

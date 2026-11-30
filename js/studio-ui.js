@@ -22,8 +22,8 @@
  const legacy=$('chefCategory').closest('.card');const privacy=$('clearOldProfile');const privacyNotice=$('privacyNotice');
  const privacyCard=element('section','food-panel');privacyCard.append(element('h2','','Confidentialité'),privacy,privacyNotice);$('screen-profile').append(privacyCard);
  const nav=document.querySelector('.tab-bar');nav.setAttribute('aria-label','Modes Aylina');
- nav.replaceChildren();
- for(const k of SCREENS){const b=element('button','tab-item'+(k==='ia'?' tab-ia':''));b.type='button';b.dataset.mode=k;b.style.order=String(order.indexOf(k));const i=element('span','tab-icon');i.innerHTML=svg(k);const l=element('span','tab-label',meta[k][0]);if(k==='fav')l.id='favBadge';b.append(i,l);b.onclick=()=>goTab(k);nav.append(b);}
+ nav.replaceChildren();SCREENS.splice(0,SCREENS.length,...order);
+ for(const k of SCREENS){const b=element('button','tab-item'+(k==='ia'?' tab-ia':''));b.type='button';b.dataset.mode=k;const i=element('span','tab-icon');i.innerHTML=svg(k);const l=element('span','tab-label',meta[k][0]);if(k==='fav')l.id='favBadge';b.append(i,l);b.onclick=()=>goTab(k);nav.append(b);}
  renderFavTabBadge();
  const top=element('header','studio-top');const brand=element('div','studio-brand');brand.append(element('span','studio-mark','A'),element('span','','AYLINA'),element('small','','IS COOKING'));const mode=element('button','studio-theme','Mode sombre');mode.type='button';
  top.append(brand,mode);document.body.prepend(top);
