@@ -51,3 +51,7 @@ Huit modes : accueil, chef, recettes, nutrition, scanner, profil, favoris, bibli
 ### Index et charge glycémiques
 
 Saisie manuelle d'une mesure documentée pour le même aliment et la même préparation, sur l'échelle glucose=100. CG=IG×glucides disponibles de la portion/100. Sources : https://glycemicindex.com/faqs/ et https://glycemicindex.com/2021/11/how-to-enjoy-a-moderate-glycemic-load-diet/. Aucun IG inventé, aucune base IG copiée, aucune décision thérapeutique. Recherche des recettes, illustrations génériques et rappel des exclusions.
+
+## Sécurité et confidentialité
+
+CSP HTML : scripts locaux uniquement, aucun JS inline ni eval autorisé, connexions limitées à l'origine et Open Food Facts, frames sortantes et workers bloqués dans cette version. Styles inline permis pour compatibilité. Referrer no-referrer. Favoris non chiffrés ; exclusions en mémoire, effacement explicite de la session ou des clés locales Aylina. GitHub Pages partage l'origine entre sites du même compte ; la CSP meta ne fournit pas frame-ancestors ni isolation inter-applications. Une origine dédiée et des en-têtes serveur renforceraient l'isolation. Aucune IA distante publiée. Toute intégration IA ultérieure requiert une revue de la politique réseau. Aucun audit externe ni certification médicale.
