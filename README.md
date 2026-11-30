@@ -35,3 +35,7 @@ Anses. 2025. Table de composition nutritionnelle des aliments Ciqual 2025. https
 ## Produits emballés — Open Food Facts
 
 Source : https://world.openfoodfacts.org/ — base sous ODbL 1.0, https://world.openfoodfacts.org/terms-of-use. Consultation ponctuelle de la fiche par code-barres, distincte du catalogue Ciqual, sans fusion de bases, sans images ni stockage des résultats OFF. Seul le code-barres et les métadonnées réseau ordinaires sont envoyés ; le profil et les quantités restent dans le navigateur. Les informations contributives sont potentiellement incomplètes ou obsolètes. Les alertes ne valent jamais certification d'absence. Le calcul nécessite de confirmer valeurs et unité (100 g ou 100 ml) sur l'emballage. Scan natif BarcodeDetector selon navigateur, saisie manuelle toujours disponible. Aucun calcul de dose.
+
+## Laboratoire culinaire
+
+Sept familles originales avec variantes, calcul Ciqual et profil d'exclusion indicatif. Bibliothèque de liens externes (Wikilivres CC BY-SA, Gutenberg, Escoffier, Farmer) : aucun texte de livre copié, aucune source externe approuvée pour allergies. Modèle local facultatif via copier-coller d'un prompt et réponse JSON strictement limitée aux options autorisées ; aucun modèle embarqué. Recettes non testées en cuisine.

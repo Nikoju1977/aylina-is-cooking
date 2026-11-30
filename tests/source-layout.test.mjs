@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('all seven source assets fit the Autopilot limit; script order preserved',()=>{
  const html=read('index.html');
- const paths=['index.html','styles/base.css','styles/components.css','styles/guide.css','js/storage.js','js/food.js','js/ciqual.js','js/app.js','js/food-init.js','js/off-data.js','js/off-ui.js','js/guide.js','styles/food.css'];
+ const paths=['index.html','styles/base.css','styles/components.css','styles/guide.css','js/storage.js','js/food.js','js/ciqual.js','js/app.js','js/food-init.js','js/chef-recipes.js','js/chef-ui.js','js/culinary-library.js','js/off-data.js','js/off-ui.js','js/guide.js','styles/food.css'];
  for(const p of paths)assert.ok(Buffer.byteLength(read(p))<=8000,p);
  assert.deepEqual([...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]),paths.filter(p=>p.endsWith('.js')));
  for(const p of paths.slice(1,4))assert.ok(html.includes('href="'+p+'"'));
@@ -108,4 +108,25 @@ test('Open Food Facts data: barcode checksum, declared and trace matches, no unk
  assert.equal((await run("offLookup('3017620422003',fakeFetch)")).carbs,50);
  ctx.fakeFetch=async()=>({ok:false,status:404});assert.equal(await run("offLookup('3017620422003',fakeFetch)"),null);
  ctx.fakeFetch=async()=>({ok:false,status:429});await assert.rejects(run("offLookup('3017620422003',fakeFetch)"));
+});
+
+test('adaptive chef: exclusions, source IDs, scaling and restricted model output',()=>{
+ const ctx=vm.createContext({});for(const p of ['js/food.js','js/ciqual.js','js/chef-recipes.js'])new vm.Script(read(p)).runInContext(ctx);
+ ctx.data=JSON.parse(read('data/ciqual-2025.json'));const run=s=>vm.runInContext(s,ctx);
+ run('var catalog=new Map(validateCiqual(data).map(f=>[f[0],f]));var cake=CHEF_RECIPES.find(r=>r.id==="gateau");var gal=CHEF_RECIPES.find(r=>r.id==="galettes")');
+ assert.equal(run("chefChoices(cake,['egg'],[])"),null);
+ assert.equal(run("chefChoices(cake,['milk','gluten'],[])[1][0][0]"),'rice');
+ assert.equal(run("chefChoices(cake,['milk','gluten'],[])[3][0][0]"),'oil');
+ assert.equal(run("chefChoices(gal,[],['banane'])"),null);
+ assert.equal(run("chefChoices(gal,['unknown'],[])"),null);
+ assert.equal(run("CHEF_RECIPES.every(r=>r.slots.every(s=>s.every(o=>catalog.get(CHEF_INGREDIENTS[o[0]][0])?.[2]!=null)))"),true);
+ run("var chosen=cake.slots.map(s=>s[0]);var first=chefCompute(cake,chosen,8,catalog);var twice=chefCompute(cake,chosen,16,catalog)");
+ assert.ok(run('first.nutrition.per')>0);assert.equal(run('first.nutrition.per'),run('twice.nutrition.per'));
+ assert.equal(run('chefCompute(cake,chosen,8,new Map())'),null);
+ assert.ok(run("chefCompute(cake,[...chosen.slice(0,-1),['sugar',0]],8,catalog).nutrition.total < first.nutrition.total"));
+ run("var opts=chefChoices(cake,['milk','gluten'],[])");
+ ctx.valid=JSON.stringify({recipe:'gateau',options:[0,0,0,0,2]});
+ assert.equal(run('chefModelChoice(valid,cake,opts)[1][0]'),'rice');
+ ctx.bad=JSON.stringify({recipe:'gateau',options:[0,1,0,0,0]});assert.equal(run('chefModelChoice(bad,cake,opts)'),null);
+ ctx.bad=JSON.stringify({recipe:'gateau',options:[0,0,0,0,0],extra:'unsafe'});assert.equal(run('chefModelChoice(bad,cake,opts)'),null);
 });
