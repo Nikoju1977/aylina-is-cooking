@@ -31,7 +31,21 @@
  function theme(){document.documentElement.dataset.theme=dark?'dark':'light';mode.textContent=dark?'Mode clair':'Mode sombre';mode.setAttribute('aria-pressed',String(dark));}
  mode.onclick=()=>{dark=!dark;theme();try{localStorage.setItem('aylina-theme',dark?'dark':'light');}catch{}};theme();
  const home=$('screen-home');const banner=element('section','studio-welcome');banner.append(element('span','studio-kicker','CUISINE PERSONNALISÉE'),element('h2','','Le plaisir de cuisiner, avec vos contraintes.'),element('p','','Recettes modulables, données Ciqual et lecture des emballages.'));
- const cta=element('button','studio-primary','Créer une recette');cta.type='button';cta.onclick=()=>goTab('ia');banner.append(cta);home.append(banner);
+ const cta=element('button','studio-primary','Créer une recette');cta.type='button';cta.onclick=()=>goTab('ia');banner.append(cta);
+ // Original motion graphic: layered sunrise and a stylised culinary bowl.
+ const scene=shape('svg',{viewBox:'0 0 320 210',class:'motion-scene','aria-hidden':'true',focusable:'false'},[
+ ['circle',{cx:'202',cy:'82',r:'64',fill:'#f9ba72',class:'motion-sun'}],
+ ['path',{d:'M0 148Q64 82 140 133T320 112V210H0Z',fill:'#8e70c5',class:'motion-hills'}],
+ ['path',{d:'M0 170Q82 115 165 166T320 138V210H0Z',fill:'#e68f86',class:'motion-hills-front'}],
+ ['g',{class:'motion-bowl'},[
+ ['ellipse',{cx:'160',cy:'143',rx:'90',ry:'25',fill:'#e6d9bd'}],
+ ['path',{d:'M70 143Q80 199 160 199T250 143Q160 184 70 143Z',fill:'#f8eed8'}],
+ ['ellipse',{cx:'160',cy:'140',rx:'73',ry:'17',fill:'#456c59'}],
+ ['circle',{cx:'129',cy:'130',r:'15',fill:'#f0a36d'}],['circle',{cx:'174',cy:'129',r:'18',fill:'#edb15c'}],
+ ['path',{d:'M151 140Q139 101 164 94Q178 118 151 140M184 142Q204 99 221 112Q215 133 184 142',fill:'#8bc39b'}]]],
+ ['g',{class:'motion-stars',fill:'#fff1d2'},[['path',{d:'M49 44l4 10 10 4-10 4-4 10-4-10-10-4 10-4z'}],['path',{d:'M281 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'}]]]
+ ]);
+ banner.append(scene);home.append(banner);
  const stats=element('div','studio-stats');for(const [v,t] of [['3 484','Aliments Ciqual'],['14','Catégories d’allergènes'],[String(CHEF_RECIPES.length),'Propositions adaptatives']]){const e=element('div');e.append(element('strong','',v),element('span','',t));stats.append(e);}home.append(stats);
  const grid=element('div','studio-grid');for(const k of order.slice(1)){const b=element('button','studio-tile');b.type='button';const i=element('span','studio-tile-icon');i.append(svg(k));b.append(i,element('strong','',meta[k][0]),element('span','',meta[k][2]));b.onclick=()=>goTab(k);grid.append(b);}home.append(grid);
  const warning=element('p','studio-note','Outil culinaire : vérifiez les étiquettes, les traces et les quantités. Aucun calcul de dose ou garantie allergénique.');home.append(warning);
