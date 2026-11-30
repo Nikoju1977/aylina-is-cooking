@@ -74,3 +74,12 @@ jobs:
         run: node --test tests/source-layout.test.mjs
       - name: Review three-file candidate with pinned Code Mode Pro
         run: node tests/code-mode-review.mjs
+      - name: Install pinned browser test runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/aylina-browser" --no-save --ignore-scripts playwright@1.65.0
+          node "$RUNNER_TEMP/aylina-browser/node_modules/playwright/cli.js" install chromium
+      - name: Chromium mobile viewport scanner regression (fixture)
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/aylina-http.log 2>&1 &
+          sleep 2
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/aylina-browser/node_modules/playwright/index.mjs" node tests/off-browser.mjs
