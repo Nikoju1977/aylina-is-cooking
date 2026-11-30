@@ -51,3 +51,23 @@ function fixture(source){
 test('favorites save is idempotent and can be removed then saved again',()=>{
  assert.deepEqual(fixture(read('js/app.js')),{afterDouble:1,afterReopenDisabled:true,afterReopen:1,afterRemove:0,canReadd:true,afterReadd:1});
 });
+
+test('local chef returns the selected recipe and does not request network',()=>{
+ const ids=new Map();
+ function el(id){if(!ids.has(id))ids.set(id,{textContent:'',value:'',style:{},classList:{add(){},remove(){},toggle(){}},addEventListener(){},append(){},replaceChildren(){}});return ids.get(id);}
+ const ctx=vm.createContext({document:{getElementById:el,querySelectorAll:()=>[],createElement:()=>el(Symbol())},safeStorage:{getItem:()=>null,setItem:()=>true},fetch:()=>assert.fail('network prohibited')});
+ new vm.Script(read('js/app.js')).runInContext(ctx);
+ for(const [category,title] of [['Goûter','Cookies express'],['Fête','Layer Cake'],['Fruit','Nuage Framboise'],['Chocolat','Brownie Avocat']]){
+  el('chefCategory').value=category;vm.runInContext('suggestRecipe()',ctx);assert.ok(el('chefSuggestion').textContent.startsWith(title));assert.match(el('chefSuggestion').textContent,/Allergène/);
+ }
+ assert.equal(vm.runInContext("RECETTES.every(r=>r.details.includes(' g '))",ctx),true);
+});
+test('storage quota failure preserves current session value instead of stale persisted data',()=>{
+ const data=new Map([['ac_favs','old']]);let fail=false;
+ const localStorage={getItem:k=>data.get(k)??null,setItem(k,v){if(fail)throw Error('quota');data.set(k,v)},removeItem(k){if(fail)throw Error('blocked');data.delete(k)}};
+ const window={localStorage};vm.runInNewContext(read('js/storage.js'),{window});
+ const s=window.safeStorage;assert.equal(s.getItem('ac_favs'),'old');fail=true;
+ assert.equal(s.setItem('ac_favs','new'),false);assert.equal(s.getItem('ac_favs'),'new');
+ assert.equal(s.removeItem('ac_favs'),false);assert.equal(s.getItem('ac_favs'),null);
+ fail=false;assert.equal(s.setItem('ac_favs','recovered'),true);assert.equal(s.getItem('ac_favs'),'recovered');
+});

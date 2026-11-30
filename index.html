@@ -35,22 +35,22 @@
         </div>
     </div>
 
-    <div class="screen" id="screen-ia">
+    <div class="screen" id="screen-ia" style="overflow-y:auto">
         <div class="hero"><span class="hero-emoji">🧑‍🍳</span><h1>Chef créatif</h1><p>Idées culinaires locales</p></div>
         <div style="padding:0 20px;max-width:600px;margin:0 auto">
-            <div class="card"><p>Le chef IA distant est temporairement suspendu pour éviter les conseils thérapeutiques et les transferts de données sensibles. Consultez les idées de la vitrine. Aucun appel IA ou microphone dans cette édition.</p>
+            <div class="card"><p>Chef local : sélection parmi les recettes intégrées, sans IA distante, microphone ni transfert de données.</p><div class="ig"><label for="chefCategory">Envie de…</label><select id="chefCategory" style="font:inherit;padding:12px;border-radius:10px;background:var(--bg2);color:var(--text);border:1px solid var(--border-c)"><option value="">Surprise</option><option>Goûter</option><option>Fête</option><option>Fruit</option><option>Chocolat</option></select></div><button class="btn-p" type="button" onclick="suggestRecipe()">Trouver un dessert</button><p id="chefSuggestion" role="status" style="white-space:pre-wrap;margin:12px 0"></p><p>Recettes indicatives non testées en cuisine ; vérifier ingrédients, cuisson et allergènes.</p>
             <button class="btn-p" id="clearOldProfile" type="button">Effacer l’ancien profil et sa clé enregistrée</button><p id="privacyNotice" role="status" aria-live="polite"></p></div>
         </div>
     </div>
 
     <div class="screen" id="screen-rec">
         <div class="hero"><span class="hero-emoji">🍓</span><h1>La Vitrine</h1></div>
-        <div style="padding:0 20px;max-width:600px;margin:0 auto" id="recGrid" class="rec-grid"></div>
+        <p id="recipeStorageNotice" role="status" style="padding:0 20px"></p><div style="padding:0 20px;max-width:600px;margin:0 auto" id="recGrid" class="rec-grid"></div>
     </div>
 
     <div class="screen" id="screen-fav">
         <div class="hero"><span class="hero-emoji">❤️</span><h1>Favoris locaux</h1><p>Anciennes recettes conservées comme texte non vérifié.</p></div>
-        <div style="padding:0 20px;max-width:600px;margin:0 auto" id="favList"></div>
+        <p id="favStorageNotice" role="status" style="padding:0 20px"></p><div style="padding:0 20px;max-width:600px;margin:0 auto" id="favList"></div>
     </div>
 
     <nav class="tab-bar">
@@ -70,7 +70,7 @@
 <div class="sn-guide-actions"><button class="sn-guide-dock" type="button" aria-label="Déplacer le bouton d'aide de l'autre côté">Changer de côté</button><button class="sn-guide-close" type="button">Fermer ×</button></div>
     <span class="sn-guide-caption">STUDIO NIKO / GUIDE INTÉGRÉ</span>
     <h2 id="studio-niko-guide-title">aylina-is-cooking</h2>
-    <p>Calcul alimentaire par portion ; chef IA distant suspendu.</p>
+    <p>Calcul alimentaire par portion ; chef local et recettes intégrées. IA distante suspendue.</p>
     <h3>Premiers pas</h3>
     <ol><li>Renseignez les glucides totaux et le nombre entier de portions.</li><li>Vérifiez les valeurs avant le calcul.</li><li>Consultez les idées culinaires et favoris locaux.</li></ol>
     <h3>Avant de commencer</h3>

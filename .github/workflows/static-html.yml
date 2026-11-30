@@ -72,3 +72,5 @@ jobs:
           PY
       - name: Verify modular source and portion arithmetic
         run: node --test tests/source-layout.test.mjs
+      - name: Review three-file candidate with pinned Code Mode Pro
+        run: node tests/code-mode-review.mjs

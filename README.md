@@ -12,11 +12,15 @@ flowchart LR
  Ideas[Local dessert ideas] --> Favorites[Local text favorites]
 ```
 
-Les favoris peuvent rester en stockage local non chiffré. Les anciennes données de profil ne sont pas automatiquement effacées. Ne pas saisir de données sensibles. Vérifier les recettes, ingrédients et allergènes. Aucun test fonctionnel, médical ou déploiement nouveau.
+Les favoris peuvent rester en stockage local non chiffré. Les anciennes données de profil ne sont pas automatiquement effacées. Ne pas saisir de données sensibles. Vérifier les recettes, ingrédients et allergènes. Aucune validation médicale. Voir les CI pour les preuves techniques par révision.
+
+## Chef local et recettes
+
+Quatre recettes proposées avec quantités, étapes et allergènes à vérifier ; choix par catégorie sans service IA. Les recettes n'ont pas été testées en cuisine. En cas d'échec de stockage, les favoris restent en mémoire de session avec avertissement explicite. Les favoris existants ne sont pas effacés.
 
 ## English overview
 
-Local culinary portion arithmetic and dessert ideas. Insulin calculations have been removed, remote AI and dictation paused, and favorites rendered as text. Legacy profile removal is voluntary. No new runtime validation.
+Local culinary portion arithmetic and dessert ideas. Insulin calculations have been removed, remote AI and dictation paused, and favorites rendered as text. Legacy profile removal is voluntary. See CI for source and fixture checks.
 
 [Notice de droits](LICENSE.md).
 

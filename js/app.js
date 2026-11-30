@@ -34,7 +34,7 @@
         });
         let favs=[];
         try{const data=JSON.parse(safeStorage.getItem('ac_favs')||'[]');if(Array.isArray(data))favs=data.filter(f=>f&&typeof f.text==='string');}catch(_){}
-        function persistFavs(){safeStorage.setItem('ac_favs',JSON.stringify(favs));renderFavTabBadge();}
+        function persistFavs(){const durable=safeStorage.setItem('ac_favs',JSON.stringify(favs));renderFavTabBadge();for(const id of ['favStorageNotice','recipeStorageNotice'])document.getElementById(id).textContent=durable===false?'Stockage indisponible : modifications conservées uniquement dans cette session.':'';}
         function renderFavTabBadge(){document.getElementById('favBadge').textContent=favs.length?'Favoris ('+favs.length+')':'Favoris';}
         function renderFavs(){
             const list=document.getElementById('favList');list.replaceChildren();
@@ -48,7 +48,18 @@
                 card.append(date,text,remove);list.append(card);
             });
         }
-        const RECETTES=[{titre:'Cookies express',cat:'Goûter'},{titre:'Layer Cake',cat:'Fête'},{titre:'Nuage Framboise',cat:'Fruit'},{titre:'Brownie Avocat',cat:'Chocolat'}];
+        const RECETTES=[
+ {titre:'Cookies express',cat:'Goûter',details:'12 cookies · 180 °C · 10 à 12 min\n150 g farine, 80 g beurre mou, 70 g sucre, 1 œuf, 80 g chocolat, 1/2 c. à café levure chimique.\nMélanger beurre et sucre, ajouter œuf puis farine, levure et chocolat. Former 12 boules espacées ; cuire puis laisser refroidir.\nAllergènes à vérifier : blé, lait, œuf, soja éventuel du chocolat.'},
+ {titre:'Layer Cake',cat:'Fête',details:'8 parts · 175 °C · 25 à 30 min\n3 œufs, 120 g sucre, 120 g farine, 1 c. à café levure, 250 g mascarpone, 150 g crème entière froide, 150 g fraises.\nFouetter œufs et sucre, incorporer farine et levure. Cuire dans un moule de 18 cm. Refroidir et couper en deux. Fouetter crème et mascarpone ; garnir avec les fraises lavées. Réfrigérer.\nAllergènes : blé, œuf, lait.'},
+ {titre:'Nuage Framboise',cat:'Fruit',details:'4 verrines · sans cuisson\n200 g framboises, 250 g fromage blanc, 100 g crème entière froide, 20 g sucre.\nÉcraser les fruits, fouetter la crème, incorporer au fromage blanc sucré. Répartir en couches et conserver au frais.\nAllergène : lait.'},
+ {titre:'Brownie Avocat',cat:'Chocolat',details:'8 parts · 175 °C · 20 à 25 min\n150 g avocat mûr écrasé, 120 g chocolat noir, 2 œufs, 70 g sucre, 60 g farine.\nFaire fondre le chocolat, mélanger avec avocat, œufs et sucre, incorporer la farine. Cuire dans un moule de 20 cm puis refroidir.\nAllergènes à vérifier : œuf, blé, lait ou soja éventuels du chocolat.'}
+ ];
+ function suggestRecipe(){
+  const category=document.getElementById('chefCategory').value;
+  const pool=RECETTES.filter(r=>!category||r.cat===category);
+  const recipe=pool[Math.floor(Math.random()*pool.length)];
+  document.getElementById('chefSuggestion').textContent=recipe?recipe.titre+' — '+recipe.details:'Aucune recette pour ce choix.';
+ }
         function renderRec(){
             const grid=document.getElementById('recGrid');grid.replaceChildren();
             RECETTES.forEach(r=>{
@@ -61,7 +72,7 @@
                 const sync=()=>{btn.disabled=isSaved();btn.textContent=btn.disabled?'Enregistré':'Garder';};
                 btn.addEventListener('click',()=>{if(!isSaved()){favs.unshift({text:r.titre,date:new Date().toLocaleDateString()});persistFavs();}sync();});
                 sync();
-                card.append(label,title,note,btn);grid.append(card);
+                const details=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('p');summary.textContent='Voir la recette';body.textContent=r.details;body.style.whiteSpace='pre-wrap';details.append(summary,body);card.append(label,title,note,btn,details);grid.append(card);
             });
         }
         renderFavTabBadge();renderRec();renderFavs();
