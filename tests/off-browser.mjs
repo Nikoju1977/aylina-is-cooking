@@ -45,6 +45,8 @@ try{
  assert.match(await cake.locator('.chef-output').innerText(),/Farine de riz/);
  assert.match(await cake.locator('.chef-output').innerText(),/Huile de colza/);
  assert.match(await cake.locator('.chef-output').innerText(),/Glucides estimés/);
+ assert.match(await cake.locator('.chef-nutrition').innerText(),/Énergie : [\d,.]+ kcal/);
+ assert.match(await cake.locator('.chef-nutrition').innerText(),/Fibres :/);
  assert.match(await cake.locator('.chef-output summary').innerText(),/4 ingrédients/);
  const initial=await cake.locator('.chef-output').innerText();
  await cake.locator('select').last().selectOption('2');
@@ -72,6 +74,16 @@ try{
  await page.locator('#giCarbs').fill('20');assert.equal(await page.locator('#giConfirm').isChecked(),false);
  assert.match(await page.locator('#giResult').innerText(),/non renseigné/);
  console.log('GLYCEMIC_UI_OK');
+ await page.locator('#ciqualLoad').click();
+ await page.waitForFunction(()=>document.getElementById('ciqualStatus').textContent.includes('3484'));
+ await page.locator('#ciqualManual').click();
+ const row=page.locator('#ciqualRows fieldset').last();
+ await row.locator('[data-field=mass]').fill('100');await row.locator('[data-field=carbs]').fill('20');
+ await row.locator('summary').click();await row.locator('[data-field=kcal]').fill('100');
+ await page.locator('#ciqualCalculate').click();
+ assert.match(await page.locator('#ciqualResult').innerText(),/Énergie : 100 kcal/);
+ assert.match(await page.locator('#ciqualResult').innerText(),/Fibres : non renseigné/);
+ console.log('NUTRITION_UI_OK');
  for(const width of [320,390,1024,1440]){
   await page.setViewportSize({width,height:844});
   for(const key of ['home','ia','rec','calc','scan','profile','fav','library']){

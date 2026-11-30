@@ -55,3 +55,7 @@ Saisie manuelle d'une mesure documentée pour le même aliment et la même prép
 ## Sécurité et confidentialité
 
 CSP HTML : scripts locaux uniquement, aucun JS inline ni eval autorisé, connexions limitées à l'origine et Open Food Facts, frames sortantes et workers bloqués dans cette version. Styles inline permis pour compatibilité. Referrer no-referrer. Favoris non chiffrés ; exclusions en mémoire, effacement explicite de la session ou des clés locales Aylina. GitHub Pages partage l'origine entre sites du même compte ; la CSP meta ne fournit pas frame-ancestors ni isolation inter-applications. Une origine dédiée et des en-têtes serveur renforceraient l'isolation. Aucune IA distante publiée. Toute intégration IA ultérieure requiert une revue de la politique réseau. Aucun audit externe ni certification médicale.
+
+## Nutrition complémentaire
+
+Projection de cinq nutriments depuis le même classeur Ciqual 2025, MD5 officiel vérifié : énergie réglementaire UE (kcal), protéines (facteur de Jones), lipides, fibres et sel (g), par 100 g. 3 484 identifiants concordants ; valeurs inconnues ou qualifiées conservées à null. Calculs par portion dans le chef et le calculateur, valeurs manuelles facultatives d'étiquettes. Aucune valeur manquante imputée ; les moyennes ne sont pas des mesures de recettes cuites.
