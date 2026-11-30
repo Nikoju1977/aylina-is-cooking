@@ -47,3 +47,7 @@ Sept familles originales avec variantes, calcul Ciqual et profil d'exclusion ind
 ## Interface Studio
 
 Huit modes : accueil, chef, recettes, nutrition, scanner, profil, favoris, bibliothèque. Navigation responsive, thème clair/sombre local, aucun chargement de police distante. Les fonctions de calcul et les garde-fous existants sont conservés. Captures Chromium et tests de navigation dans la CI ; pas de validation sur appareil physique.
+
+### Index et charge glycémiques
+
+Saisie manuelle d'une mesure documentée pour le même aliment et la même préparation, sur l'échelle glucose=100. CG=IG×glucides disponibles de la portion/100. Sources : https://glycemicindex.com/faqs/ et https://glycemicindex.com/2021/11/how-to-enjoy-a-moderate-glycemic-load-diet/. Aucun IG inventé, aucune base IG copiée, aucune décision thérapeutique. Recherche des recettes, illustrations génériques et rappel des exclusions.

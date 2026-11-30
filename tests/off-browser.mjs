@@ -57,10 +57,25 @@ try{
  await page.waitForFunction(()=>document.getElementById('adaptiveStatus').textContent.includes('Aucune proposition'));
  assert.equal(await cake.count(),0);
  assert.deepEqual(errors,[]);
+ await page.locator('[data-mode=profile]').click();await page.locator('#foodReset').click();
+ await page.locator('[data-mode=rec]').click();
+ await page.locator('#recipeSearch').fill('compote');assert.equal(await page.locator('.rec-card:visible').count(),1);
+ assert.match(await page.locator('.rec-card:visible').innerText(),/non mesurés/);
+ await page.locator('#recipeCategory').selectOption('Chocolat');assert.equal(await page.locator('.rec-card:visible').count(),0);
+ await page.locator('#recipeSearch').fill('');await page.locator('#recipeCategory').selectOption('');
+ await page.screenshot({path:'ui-evidence/recipes.png'});
+ await page.locator('[data-mode=calc]').click();
+ await page.locator('#giValue').fill('50');await page.locator('#giCarbs').fill('30');await page.locator('#giSource').fill('Fixture de test');await page.locator('#giCalculate').click();
+ assert.match(await page.locator('#giResult').innerText(),/non renseignés/);
+ await page.locator('#giConfirm').check();await page.locator('#giCalculate').click();
+ assert.match(await page.locator('#giResult').innerText(),/15 \(Modérée\)/);
+ await page.locator('#giCarbs').fill('20');assert.equal(await page.locator('#giConfirm').isChecked(),false);
+ assert.match(await page.locator('#giResult').innerText(),/non renseigné/);
+ console.log('GLYCEMIC_UI_OK');
  for(const width of [320,390,1024,1440]){
   await page.setViewportSize({width,height:844});
   for(const key of ['home','ia','rec','calc','scan','profile','fav','library']){
-   const btn=page.locator('[data-mode='+key+']');await btn.click();assert.equal(await btn.getAttribute('aria-current'),'page');
+   const btn=page.locator('[data-mode='+key+']');await btn.click();assert.equal(await btn.getAttribute('aria-current'),'page');assert.ok(await btn.evaluate(e=>e.classList.contains('active')));
    const screen=page.locator('#screen-'+key);assert.equal(await screen.isVisible(),true);assert.equal(await page.locator('.screen.active').count(),1);
    assert.ok(await screen.evaluate(e=>e.scrollWidth<=e.clientWidth+1),key+' overflow at '+width);
   }
