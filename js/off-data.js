@@ -17,15 +17,16 @@ function offRead(d,code){
  return {code:found,name:str(p.product_name_fr||p.product_name)||'Nom non renseigné',brands:str(p.brands),ingredients:str(p.ingredients_text_fr||p.ingredients_text),allergens:tags(p.allergens_tags),traces:tags(p.traces_tags),carbs,sugars:carbs!==null&&sugars!==null&&sugars<=carbs?sugars:null,modified:Number.isSafeInteger(p.last_modified_t)&&p.last_modified_t>0&&p.last_modified_t<=4102444800?p.last_modified_t:null};
 }
 function offAssessment(p,excluded,terms){
- const declared=[],traces=[],custom=[];
+ const declared=[],traces=[],custom=[],suspected=[];
  for(const id of excluded){
   const tag=OFF_TAGS[id];if(!tag)continue;
   if(p.allergens?.includes(tag))declared.push(FOOD_ALLERGENS[id]);
   if(p.traces?.includes(tag))traces.push(FOOD_ALLERGENS[id]);
+  if(!p.allergens?.includes(tag)&&!p.traces?.includes(tag)&&foodWordMatch(id,[p.name,p.ingredients,...(p.allergens||[]),...(p.traces||[])].join(' ')))suspected.push(FOOD_ALLERGENS[id]);
  }
  const hay=foodNormalize([p.name,p.ingredients,...(p.allergens||[]),...(p.traces||[])].join(' '));
- for(const t of terms){const n=foodNormalize(t);if(n&&hay.includes(n))custom.push(t);}
- return {declared,traces,custom,incomplete:!p.ingredients||!p.allergens||!p.traces,warning:declared.length+traces.length+custom.length>0};
+ for(const t of terms){const n=foodNormalize(t);if(n&&foodTermMatch(n,hay))custom.push(t);}
+ return {declared,traces,custom,suspected,incomplete:!p.ingredients||!p.allergens||!p.traces,warning:declared.length+traces.length+custom.length+suspected.length>0};
 }
 function offPortion(p,amount,unit,confirmed){
  if(!confirmed||!['g','ml'].includes(unit)||!Number.isFinite(amount)||amount<=0||amount>100000||offNumber(p?.carbs)===null)return null;

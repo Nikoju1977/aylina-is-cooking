@@ -1,4 +1,3 @@
-// Native camera when supported; manual barcode works without camera permissions.
 function initOff(){
  markup('screen-calc',`<section class="food-panel" id="offPanel"><h2>Scanner un produit emballé</h2><p>Source collaborative <a href="https://fr.openfoodfacts.org/" target="_blank" rel="noopener noreferrer">Open Food Facts</a> (ODbL). Vérifiez toujours les données sur l'emballage actuel. L'absence de signalement ne prouve pas l'absence d'allergène.</p><label for="offCode">Code-barres (GTIN)</label><input id="offCode" type="text" inputmode="numeric" autocomplete="off" maxlength="14"><button id="offSearch" type="button">Rechercher le produit</button><button id="offCamera" type="button">Scanner avec la caméra</button><button id="offStop" type="button" disabled>Arrêter la caméra</button><video id="offVideo" hidden playsinline muted style="width:100%;max-height:240px"></video><p id="offStatus" role="status"></p><div id="offDetails" hidden><h3 id="offName"></h3><p id="offSource"></p><p id="offNutrition"></p><p id="offIngredients"></p><p id="offAllergens"></p><p id="offWarning" role="status"></p><a id="offLink" target="_blank" rel="noopener noreferrer">Consulter la fiche source</a><fieldset><legend>Quantité consommée</legend><label for="offAmount">Quantité</label><input id="offAmount" type="number" min="0" step="any" inputmode="decimal"><label for="offUnit">Unité figurant sur l'étiquette</label><select id="offUnit"><option value="">Choisir</option><option value="g">g — étiquette par 100 g</option><option value="ml">ml — étiquette par 100 ml</option></select><label><input id="offConfirm" type="checkbox"> J'ai comparé les valeurs et leur unité avec l'emballage.</label><button id="offCalc" type="button">Calculer les glucides consommés</button><p id="offResult" role="status"></p></fieldset></div></section>`);
  const $=id=>document.getElementById(id),status=$('offStatus'),video=$('offVideo');
@@ -17,9 +16,10 @@ function initOff(){
   if(a.declared.length)parts.push('Allergènes signalés correspondant aux exclusions : '+a.declared.join(', ')+'.');
   if(a.traces.length)parts.push('Traces signalées correspondant aux exclusions : '+a.traces.join(', ')+'.');
   if(a.custom.length)parts.push('Termes personnels repérés : '+a.custom.join(', ')+'.');
+  if(a.suspected.length)parts.push('Termes à vérifier : '+a.suspected.join(', ')+'.');
   if(!a.warning)parts.push('Aucune correspondance détectée dans les champs disponibles.');
   if(a.incomplete)parts.push('Informations incomplètes.');
-  parts.push('Ne jamais considérer ce résultat comme une garantie : contrôler ingrédients, traces et contamination croisée sur l’emballage.');
+  parts.push('Aucune garantie : vérifiez ingrédients, traces et contamination croisée sur l’emballage.');
   set('offWarning',parts.join(' '));
  }
  function show(p){
