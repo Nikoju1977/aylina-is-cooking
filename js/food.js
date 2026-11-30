@@ -29,7 +29,7 @@ function foodTermMatch(term,text){
 function foodWordMatch(id,text){return Object.hasOwn(FOOD_WORDS,id)&&FOOD_WORDS[id].test(foodNormalize(text));}
 function recipeSearchMatches(title,query){
  const hay=foodNormalize(title),tokens=foodNormalize(query).split(/\s+/).filter(Boolean);
- const aliases=hay.includes('pudding')?' creme de riz rice pudding dessert riz coco coconut':'';
+ const aliases=hay.includes('pudding')?' creme de riz rice pudding dessert riz coco coconut':hay.includes('pancakes')?' crepes pancake':hay.includes('galettes')?' galette':hay.includes('myrtilles')?' blueberry myrtille':hay.includes('mangue')?' mango':hay.includes('ananas')?' pineapple':'';
  return tokens.every(t=>(hay+aliases).includes(t));
 }
 function foodAllows(r,excluded=foodExclusions,terms=foodTerms){
