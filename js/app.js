@@ -56,8 +56,11 @@
                 const label=document.createElement('span');label.className='cat-tag';label.textContent=r.cat;
                 const title=document.createElement('div');title.className='rec-titre';title.textContent=r.titre;
                 const note=document.createElement('p');note.textContent='Idée de dessert — ingrédients, portions et allergènes à vérifier.';
-                const btn=document.createElement('button');btn.type='button';btn.textContent='Garder';
-                btn.addEventListener('click',()=>{favs.unshift({text:r.titre,date:new Date().toLocaleDateString()});persistFavs();btn.textContent='Enregistré';});
+                const btn=document.createElement('button');btn.type='button';
+                const isSaved=()=>favs.some(f=>f.text===r.titre);
+                const sync=()=>{btn.disabled=isSaved();btn.textContent=btn.disabled?'Enregistré':'Garder';};
+                btn.addEventListener('click',()=>{if(!isSaved()){favs.unshift({text:r.titre,date:new Date().toLocaleDateString()});persistFavs();}sync();});
+                sync();
                 card.append(label,title,note,btn);grid.append(card);
             });
         }

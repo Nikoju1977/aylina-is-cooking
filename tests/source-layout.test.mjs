@@ -24,3 +24,30 @@ test('portion arithmetic and invalidation with a minimal DOM fixture',()=>{
  assert.equal(el('resG').textContent,'—');assert.ok(!el('calcResult').classList.contains('show'));
  for(const parts of [0,-1,1.5,NaN]){el('nbParts').valueAsNumber=parts;vm.runInContext('doCalc()',context);assert.ok(!el('calcResult').classList.contains('show'));}
 });
+
+function fixture(source){
+ const ids=new Map(),storage=new Map();
+ function element(){
+  const children=[],handlers={},classes=new Set();
+  return {children,handlers,style:{},textContent:'',disabled:false,classList:{add:x=>classes.add(x),remove:x=>classes.delete(x),toggle:(x,on)=>on?classes.add(x):classes.delete(x)},
+   append(...nodes){children.push(...nodes)},replaceChildren(){children.length=0;this.textContent=''},addEventListener:(k,fn)=>handlers[k]=fn};
+ }
+ function byId(id){if(!ids.has(id))ids.set(id,element());return ids.get(id);}
+ const safeStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,String(v)),removeItem:k=>storage.delete(k)};
+ const context=vm.createContext({document:{getElementById:byId,querySelectorAll:()=>[],createElement:element},safeStorage,localStorage:safeStorage,confirm:()=>false});
+ new vm.Script(source).runInContext(context,{timeout:1000});
+ const first=()=>byId('recGrid').children[0].children[3];
+ const count=()=>JSON.parse(storage.get('ac_favs')||'[]').length;
+ first().handlers.click();first().handlers.click();const afterDouble=count();
+ vm.runInContext("goTab('rec')",context);const afterReopenDisabled=first().disabled;
+ first().handlers.click();const afterReopen=count();
+ vm.runInContext("goTab('fav')",context);byId('favList').children[0].children[2].handlers.click();
+ const afterRemove=count();
+ vm.runInContext("goTab('rec')",context);const canReadd=!first().disabled;
+ first().handlers.click();const afterReadd=count();
+ return {afterDouble,afterReopenDisabled,afterReopen,afterRemove,canReadd,afterReadd};
+}
+
+test('favorites save is idempotent and can be removed then saved again',()=>{
+ assert.deepEqual(fixture(read('js/app.js')),{afterDouble:1,afterReopenDisabled:true,afterReopen:1,afterRemove:0,canReadd:true,afterReadd:1});
+});
