@@ -87,3 +87,7 @@ Pudding de riz au coco dans le carnet et le chef, synonymes de recherche, état 
 ### Sécurité SVG
 
 Illustrations et icônes construites via API DOM, sans insertion HTML dans discovery.js et studio-ui.js. Audit statique sans constat exigé pour ces deux fichiers et le manifeste hors ligne. Cela ne constitue pas un audit exhaustif du dépôt.
+
+### Motion design
+
+Direction inspirée des scènes vectorielles de Friction (https://friction.graphics/documentation/export.html). Illustration culinaire originale construite avec le DOM SVG et animations CSS locales, sans utilisation effective de l'éditeur Friction ni reprise de son code GPL. Animations brèves, sans boucle automatique, respect de prefers-reduced-motion. Aucune animation des avertissements ou données nutritionnelles. Tests et captures Chromium mobile/bureau.

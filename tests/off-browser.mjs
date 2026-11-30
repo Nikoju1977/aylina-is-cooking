@@ -122,6 +122,12 @@ try{
   await page.locator('[data-mode=home]').click();
   await page.screenshot({path:'ui-evidence/home-'+width+'.png'});
  }
+ const scene=page.locator('.motion-scene');assert.equal(await scene.isVisible(),true);assert.equal(await scene.getAttribute('aria-hidden'),'true');
+ await page.emulateMedia({reducedMotion:'no-preference'});assert.equal(await scene.locator('.motion-sun').evaluate(e=>getComputedStyle(e).animationName),'aylina-rise');
+ await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await scene.locator('.motion-sun').evaluate(e=>getComputedStyle(e).animationName),'none');
+ await page.setViewportSize({width:390,height:844});await page.screenshot({path:'ui-evidence/motion-mobile.png'});
+ await page.setViewportSize({width:1440,height:844});await page.screenshot({path:'ui-evidence/motion-desktop.png'});
+ console.log('MOTION_UI_OK: SVG scene, reduced motion, mobile and desktop');
  await page.locator('.studio-theme').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
  await page.screenshot({path:'ui-evidence/dark.png'});
  assert.deepEqual(errors,[]);console.log('STUDIO_UI_OK: 8 modes, 4 widths, dark theme and no horizontal overflow');
