@@ -84,6 +84,13 @@ try{
  await page.locator('[data-mode=rec]').click();assert.equal(await pancake.count(),0);assert.match(await page.locator('#recipeEmpty').innerText(),/écartées par vos exclusions/);
  await page.locator('[data-mode=profile]').click();await page.locator('#foodReset').click();
  console.log('SHARED_RECIPE_CATALOG_OK');
+ await page.locator('[data-mode=ia]').click();await page.locator('#adaptiveSearch').fill('');await page.locator('#adaptiveCategory').selectOption('Salé');await page.locator('#adaptiveSuggest').click();
+ await page.locator('[data-recipe=veloute-carrot]').waitFor();assert.equal(await page.locator('#adaptiveCards > article').count(),12);
+ await page.locator('#adaptiveMore').click();await page.waitForFunction(()=>document.querySelectorAll('#adaptiveCards > article').length===24);
+ assert.match(await page.locator('#adaptiveStatus').innerText(),/24 sur 31/);
+ await page.locator('[data-mode=rec]').click();await page.locator('#recipeSearch').fill('velouté brocoli');await page.locator('#recipeCategory').selectOption('Salé');assert.equal(await page.locator('.rec-card:visible').count(),1);
+ await page.locator('[data-adaptive=veloute-broccoli] button').last().click();await page.locator('[data-recipe=veloute-broccoli]').waitFor();assert.match(await page.locator('[data-recipe=veloute-broccoli] .chef-output').innerText(),/Glucides estimés/);
+ console.log('CATALOG_100_BROWSER_OK');
  await page.locator('[data-mode=calc]').click();
  await page.locator('#giValue').fill('50');await page.locator('#giCarbs').fill('30');await page.locator('#giSource').fill('Fixture de test');await page.locator('#giCalculate').click();
  assert.match(await page.locator('#giResult').innerText(),/non renseignés/);
