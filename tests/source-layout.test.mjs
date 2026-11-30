@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('all seven source assets fit the Autopilot limit; script order preserved',()=>{
  const html=read('index.html');
- const paths=['index.html','styles/base.css','styles/components.css','styles/guide.css','js/storage.js','js/food.js','js/nutrition.js','js/ciqual.js','js/app.js','js/food-init.js','js/chef-recipes.js','js/chef-catalog.js','js/chef-ui.js','js/culinary-library.js','js/off-data.js','js/off-ui.js','js/guide.js','js/studio-ui.js','js/discovery.js','js/glycemic.js','js/privacy.js','js/offline.js','styles/discovery.css','styles/food.css','styles/studio.css','styles/studio-components.css'];
+ const paths=['index.html','styles/base.css','styles/components.css','styles/guide.css','js/storage.js','js/food.js','js/nutrition.js','js/ciqual.js','js/app.js','js/food-init.js','js/chef-recipes.js','js/chef-catalog.js','js/chef-meals.js','js/chef-ui.js','js/culinary-library.js','js/off-data.js','js/off-ui.js','js/guide.js','js/studio-ui.js','js/discovery.js','js/glycemic.js','js/privacy.js','js/offline.js','styles/discovery.css','styles/food.css','styles/studio.css','styles/studio-components.css'];
  for(const p of paths)assert.ok(Buffer.byteLength(read(p))<=8000,p);
  assert.deepEqual([...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]),paths.filter(p=>p.endsWith('.js')));
  for(const p of paths.slice(1,4))assert.ok(html.includes('href="'+p+'"'));
@@ -154,3 +154,5 @@ test('100 structured proposals with traceable ingredients and all alternatives c
 test('SVG DOM construction',()=>{for(const p of ['js/discovery.js','js/studio-ui.js']){assert.doesNotMatch(read(p),/\binnerHTML\s*=/);assert.match(read(p),/createElementNS/);}});
 
 test('motion design is local and respects reduced motion',()=>{assert.match(read('js/studio-ui.js'),/motion-scene/);assert.match(read('styles/studio.css'),/@keyframes aylina-rise/);assert.match(read('styles/studio.css'),/prefers-reduced-motion:reduce/);assert.doesNotMatch(read('js/studio-ui.js'),/\binnerHTML\s*=/);});
+
+test('112 recipes, low GI inspiration is ingredient based and respects exclusions',()=>{const c=vm.createContext({});for(const p of ['js/food.js','js/ciqual.js','js/chef-recipes.js','js/chef-catalog.js','js/chef-meals.js'])new vm.Script(read(p)).runInContext(c);c.data=JSON.parse(read('data/ciqual-2025.json'));const run=s=>vm.runInContext(s,c);assert.equal(run('CHEF_RECIPES.length'),112);assert.equal(run('CHEF_RECIPES.filter(lowGiInspired).length'),9);assert.equal(run("CHEF_RECIPES.every(r=>chefCompute(r,r.slots.map(s=>s[0]),4,new Map(validateCiqual(data).map(f=>[f[0],f])))?.nutrition.per>=0)"),true);assert.equal(run("chefChoices(CHEF_RECIPES.find(r=>r.id==='salmon-chickpeas'),['fish'],[])"),null);assert.equal(run("chefChoices(CHEF_RECIPES.find(r=>r.id==='lentil-salad'),[],['lentils'])"),null);});

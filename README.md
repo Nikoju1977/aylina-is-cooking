@@ -91,3 +91,7 @@ Illustrations et icônes construites via API DOM, sans insertion HTML dans disco
 ### Motion design
 
 Direction inspirée des scènes vectorielles de Friction (https://friction.graphics/documentation/export.html). Illustration culinaire originale construite avec le DOM SVG et animations CSS locales, sans utilisation effective de l'éditeur Friction ni reprise de son code GPL. Animations brèves, sans boucle automatique, respect de prefers-reduced-motion. Aucune animation des avertissements ou données nutritionnelles. Tests et captures Chromium mobile/bureau.
+
+### Inspiration IG bas et bibliothèque
+
+112 propositions dont 12 nouveaux plats salés et 9 inspirés des légumineuses à IG bas documenté (University of Sydney, https://glycemicindex.com/2022/05/the-pulse-of-the-mediterranean-diet/). Aucun IG mesuré attribué aux recettes, aucune charge glycémique déduite. Les masses cuites sont identifiées. Neuf références de livres historiques en lecture externe gratuite, recherche locale ; aucun texte de livre copié. Préparation numérotée. Recettes originales non testées en cuisine.
