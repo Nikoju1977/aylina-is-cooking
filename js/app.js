@@ -28,11 +28,6 @@
             document.getElementById('resG').textContent='—';
             document.getElementById('calcNotice').textContent='Calculez à nouveau après modification.';
         });
-        document.getElementById('clearOldProfile').addEventListener('click',()=>{
-            if(!confirm('Effacer le profil et la clé précédemment enregistrés sur cet appareil ?'))return;
-            try{localStorage.removeItem('ac_profil');safeStorage.removeItem('ac_profil');document.getElementById('privacyNotice').textContent='Suppression locale demandée. Révoquez toute ancienne clé exposée auprès du fournisseur.';}
-            catch(_){document.getElementById('privacyNotice').textContent='Suppression impossible. Vérifiez le stockage du navigateur.';}
-        });
         let favs=[];
         try{const data=JSON.parse(safeStorage.getItem('ac_favs')||'[]');if(Array.isArray(data))favs=data.filter(f=>f&&typeof f.text==='string');}catch(_){}
         function persistFavs(){const durable=safeStorage.setItem('ac_favs',JSON.stringify(favs));renderFavTabBadge();for(const id of ['favStorageNotice','recipeStorageNotice'])document.getElementById(id).textContent=durable===false?'Stockage indisponible : modifications conservées uniquement dans cette session.':'';}
