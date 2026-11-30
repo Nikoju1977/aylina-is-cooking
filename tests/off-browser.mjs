@@ -66,6 +66,16 @@ try{
  await page.locator('#recipeCategory').selectOption('Chocolat');assert.equal(await page.locator('.rec-card:visible').count(),0);
  await page.locator('#recipeSearch').fill('');await page.locator('#recipeCategory').selectOption('');
  await page.screenshot({path:'ui-evidence/recipes.png'});
+ await page.locator('[data-mode=profile]').click();
+ const checks=page.locator('#foodProfile input');for(let i=0;i<13;i++)await checks.nth(i).check();
+ await page.locator('[data-mode=rec]').click();await page.locator('#recipeSearch').fill('pudding');await page.locator('#recipeCategory').selectOption('Goûter');
+ assert.equal(await page.locator('.rec-card:visible').count(),1);assert.match(await page.locator('.rec-card:visible').innerText(),/Pudding de riz/);
+ await page.locator('[data-mode=profile]').click();await page.locator('#foodTerms').fill('coconut');
+ await page.locator('[data-mode=rec]').click();assert.equal(await page.locator('.rec-card:visible').count(),0);assert.match(await page.locator('#recipeEmpty').innerText(),/écartées par vos exclusions/);
+ await page.locator('#recipeEmpty button').last().click();await page.waitForFunction(()=>document.getElementById('adaptiveStatus').textContent.includes('Aucune proposition'));assert.equal(await page.locator('[data-recipe=riz]').count(),0);
+ await page.locator('[data-mode=profile]').click();assert.equal(await page.locator('#foodProfile input:checked').count(),13);assert.equal(await page.locator('#foodTerms').inputValue(),'coconut');await page.locator('#foodReset').click();
+ await page.locator('[data-mode=ia]').click();await page.locator('#adaptiveSuggest').click();await page.locator('[data-recipe=riz]').waitFor();assert.match(await page.locator('[data-recipe=riz] .chef-output').innerText(),/Glucides estimés/);
+ console.log('PUDDING_SEARCH_OK: 13 exclusions, custom coconut block, chef fallback, Ciqual calculation');
  await page.locator('[data-mode=calc]').click();
  await page.locator('#giValue').fill('50');await page.locator('#giCarbs').fill('30');await page.locator('#giSource').fill('Fixture de test');await page.locator('#giCalculate').click();
  assert.match(await page.locator('#giResult').innerText(),/non renseignés/);

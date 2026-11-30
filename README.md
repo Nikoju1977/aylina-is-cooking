@@ -71,3 +71,7 @@ Dictionnaire indicatif français/anglais et synonymes d'exclusions personnelles.
 ### Confidentialité mobile
 
 Une section unique. La commande de suppression de l'ancien profil n'apparaît que si des données anciennes sont détectées (ou si le stockage ne peut être vérifié). Elle ne supprime pas les favoris ni les exclusions de session. Le bouton d'aide conserve un espace indépendant du logo et du thème. Les tests navigateur vérifient les deux positions du bouton à cinq largeurs.
+
+### Recherche de recettes
+
+Pudding de riz au coco dans le carnet et le chef, synonymes de recherche, état vide explicite et transfert vers le chef sans lever les exclusions. Proposition originale non testée ; le calcul du chef repose sur Ciqual. La noix de coco n'est pas une catégorie de fruits à coque de l'annexe II du règlement UE, mais peut faire l'objet d'une exclusion individuelle.
