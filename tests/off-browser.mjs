@@ -91,6 +91,9 @@ try{
  await page.locator('[data-mode=rec]').click();await page.locator('#recipeSearch').fill('velouté brocoli');await page.locator('#recipeCategory').selectOption('Salé');assert.equal(await page.locator('.rec-card:visible').count(),1);
  await page.locator('[data-adaptive=veloute-broccoli] button').last().click();await page.locator('[data-recipe=veloute-broccoli]').waitFor();assert.match(await page.locator('[data-recipe=veloute-broccoli] .chef-output').innerText(),/Glucides estimés/);
  console.log('CATALOG_100_BROWSER_OK');
+ assert.equal(await page.locator('.tab-bar .tab-icon svg').count(),8);
+ const savory=page.locator('[data-recipe=veloute-broccoli] .recipe-art svg');await savory.waitFor();assert.equal(await savory.locator('circle').count(),3);
+ await page.locator('[data-mode=home]').click();assert.equal(await page.locator('.studio-tile-icon svg').count(),7);console.log('SVG_DOM_BROWSER_OK');
  await page.locator('[data-mode=calc]').click();
  await page.locator('#giValue').fill('50');await page.locator('#giCarbs').fill('30');await page.locator('#giSource').fill('Fixture de test');await page.locator('#giCalculate').click();
  assert.match(await page.locator('#giResult').innerText(),/non renseignés/);
