@@ -26,7 +26,7 @@ const culinaryAi=(()=>{
   // Never send personal free text, medical profile, or nutritional values.
   const prompt='Choose a creative cooking variant of '+recipe.title+'. Reply with ONLY its number, no words. Options:\n'+variants.map((v,i)=>(i+1)+': '+v.map((n,j)=>{const o=choices[j][n];return CHEF_INGREDIENTS[o[0]][1]+' '+o[1]+' g';}).join(', ')).join('\n')+'\nNumber:';
   if(prompt.length>5000)throw Error('Trop de variantes.');
-  if(!worker)worker=new Worker(new URL('js/culinary-ai-worker.mjs',document.baseURI),{type:'module'});
+  if(!worker)worker=new Worker(new URL('js/culinary-ai-worker.js',document.baseURI),{type:'module'});
   const requestId=++id;
   return new Promise((resolve,reject)=>{
    const timer=setTimeout(()=>stop('IA locale trop lente ou téléchargement indisponible.'),180000);

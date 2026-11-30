@@ -14,7 +14,7 @@ try{
  git(root,'checkout','--quiet','--detach',engine);
  const {runCodeMode}=await import(pathToFileURL(join(root,'code-mode-x.mjs')).href);
  git('.','fetch','--quiet','--depth=1','https://github.com/Nikoju1977/aylina-is-cooking.git',base);
- const paths=['index.html','js/chef-ui.js','js/culinary-library.js','js/culinary-ai.js','js/culinary-ai-worker.mjs'],name=p=>p.split('/').at(-1);
+ const paths=['index.html','js/chef-ui.js','js/culinary-library.js','js/culinary-ai.js','js/culinary-ai-worker.js'],name=p=>p.split('/').at(-1);
  const originals=paths.slice(0,3).map(p=>({name:name(p),content:git('.','show',base+':'+p)}));
  const candidate=paths.map(p=>({name:name(p),content:readFileSync(p,'utf8')}));
  const result=await runCodeMode({prompt:'Review optional local AI with strict allowed recipe variant validation',files:originals,maxAttempts:1,generate:async()=>({files:candidate})});
