@@ -1,0 +1,20 @@
+name: Import verified Ciqual nutrients
+on:
+  push:
+    branches: [upgrade/nutrition-complete]
+    paths: ['scripts/import-nutrients.py','.github/workflows/import-nutrients.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python3 scripts/import-nutrients.py
+      - name: Save projection on review branch
+        run: |
+          test "$GITHUB_REF" = refs/heads/upgrade/nutrition-complete
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ciqual-nutrients.json
+          git diff --cached --quiet || { git commit -m "data: add verified official nutrients"; git push origin HEAD:refs/heads/upgrade/nutrition-complete; }
