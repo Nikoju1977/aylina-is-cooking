@@ -26,7 +26,7 @@ function initFoodProfile(){
   foodExclusions=[...profile.querySelectorAll('input:checked')].map(e=>e.value);
   foodTerms=document.getElementById('foodTerms').value.split(/[,;\n]/).map(foodNormalize).filter(Boolean);
   status.textContent=foodExclusions.length+' catégories exclues ; '+foodTerms.length+' termes personnels. Filtre indicatif : vérifiez toutes les étiquettes et traces.';
-  document.getElementById('chefSuggestion').textContent='';renderRec();
+  document.getElementById('chefSuggestion').textContent='';renderRec();document.dispatchEvent(new CustomEvent('aylina:food-profile'));
  };
  profile.addEventListener('change',apply);document.getElementById('foodTerms').addEventListener('input',apply);
  document.getElementById('foodReset').addEventListener('click',()=>{profile.querySelectorAll('input').forEach(e=>e.checked=false);document.getElementById('foodTerms').value='';apply();});

@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('all seven source assets fit the Autopilot limit; script order preserved',()=>{
  const html=read('index.html');
- const paths=['index.html','styles/base.css','styles/components.css','styles/guide.css','js/storage.js','js/food.js','js/ciqual.js','js/app.js','js/food-init.js','js/guide.js','styles/food.css'];
+ const paths=['index.html','styles/base.css','styles/components.css','styles/guide.css','js/storage.js','js/food.js','js/ciqual.js','js/app.js','js/food-init.js','js/off-data.js','js/off-ui.js','js/guide.js','styles/food.css'];
  for(const p of paths)assert.ok(Buffer.byteLength(read(p))<=8000,p);
  assert.deepEqual([...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]),paths.filter(p=>p.endsWith('.js')));
  for(const p of paths.slice(1,4))assert.ok(html.includes('href="'+p+'"'));
@@ -84,4 +84,28 @@ test('food exclusions and carbohydrate arithmetic reject unknowns and invalid in
  const data=JSON.parse(read('data/ciqual-2025.json'));ctx.catalog=data;
  assert.equal(vm.runInContext('validateCiqual(catalog).length',ctx),3484);
  assert.ok(data.foods.some(f=>f[2]!==null&&f[2]>0));
+});
+
+test('Open Food Facts data: barcode checksum, declared and trace matches, no unknown-to-zero',async()=>{
+ const ctx=vm.createContext({});for(const p of ['js/food.js','js/off-data.js'])new vm.Script(read(p)).runInContext(ctx);
+ const run=s=>vm.runInContext(s,ctx);
+ assert.equal(run("offBarcode('3017620422003')"),'3017620422003');
+ assert.equal(run("offBarcode('3017620422004')"),null);
+ assert.equal(run("offBarcode('not a barcode')"),null);
+ ctx.response={status:1,product:{code:'3017620422003',product_name:'Example',ingredients_text:'lait, noisettes',allergens_tags:['en:milk','en:nuts'],traces_tags:['en:peanuts'],nutriments:{carbohydrates_100g:50,sugars_100g:40}}};
+ run("var p=offRead(response,'3017620422003')");
+ assert.equal(run("offAssessment(p,['milk','peanut'],['noisette']).declared.length"),1);
+ assert.equal(run("offAssessment(p,['milk','peanut'],['noisette']).traces.length"),1);
+ assert.equal(run("offAssessment(p,['milk','peanut'],['noisette']).custom.length"),1);
+ assert.equal(run("offAssessment(p,['fish'],[]).warning"),false);
+ assert.equal(run("offPortion(p,30,'g',true).carbs"),15);
+ assert.equal(run("offPortion(p,30,'ml',false)"),null);
+ assert.equal(run("offPortion(p,30,'',true)"),null);
+ assert.equal(run("offRead({status:1,product:{code:'3017620422003'}},'3017620422003').carbs"),null);
+ assert.equal(run("offAssessment(offRead({status:1,product:{code:'3017620422003'}},'3017620422003'),['milk'],[]).incomplete"),true);
+ assert.throws(()=>run("offRead(response,'3274080005003')"));
+ ctx.fakeFetch=async(url,opts)=>{assert.match(url,/^https:\/\/world.openfoodfacts.org\/api\/v2\/product\/3017620422003\.json\?/);assert.equal(opts.credentials,'omit');assert.ok(!url.includes('milk'));return {ok:true,json:async()=>ctx.response};};
+ assert.equal((await run("offLookup('3017620422003',fakeFetch)")).carbs,50);
+ ctx.fakeFetch=async()=>({ok:false,status:404});assert.equal(await run("offLookup('3017620422003',fakeFetch)"),null);
+ ctx.fakeFetch=async()=>({ok:false,status:429});await assert.rejects(run("offLookup('3017620422003',fakeFetch)"));
 });
