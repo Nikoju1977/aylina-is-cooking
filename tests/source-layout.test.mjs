@@ -5,18 +5,18 @@ import vm from 'node:vm';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('all seven source assets fit the Autopilot limit; script order preserved',()=>{
  const html=read('index.html');
- const paths=['index.html','styles/base.css','styles/components.css','styles/guide.css','js/storage.js','js/app.js','js/guide.js'];
+ const paths=['index.html','styles/base.css','styles/components.css','styles/guide.css','js/storage.js','js/food.js','js/ciqual.js','js/app.js','js/food-init.js','js/guide.js','styles/food.css'];
  for(const p of paths)assert.ok(Buffer.byteLength(read(p))<=8000,p);
- assert.deepEqual([...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]),paths.slice(4));
+ assert.deepEqual([...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]),paths.filter(p=>p.endsWith('.js')));
  for(const p of paths.slice(1,4))assert.ok(html.includes('href="'+p+'"'));
- for(const p of paths.slice(4))new vm.Script(read(p),{filename:p});
+ for(const p of paths.filter(p=>p.endsWith('.js')))new vm.Script(read(p),{filename:p});
 });
 test('portion arithmetic and invalidation with a minimal DOM fixture',()=>{
  const elements=new Map();
  function el(id){if(!elements.has(id)){const classes=new Set();const handlers={};elements.set(id,{textContent:'',valueAsNumber:NaN,style:{},handlers,classList:{add:v=>classes.add(v),remove:v=>classes.delete(v),contains:v=>classes.has(v),toggle:(v,on)=>on?classes.add(v):classes.delete(v)},addEventListener:(k,fn)=>handlers[k]=fn,replaceChildren(){},append(){}})}return elements.get(id);}
  const storage={getItem:()=>null,setItem(){},removeItem(){}};
  const context=vm.createContext({document:{getElementById:el,querySelectorAll:()=>[],createElement:()=>el(Symbol())},safeStorage:storage,localStorage:storage,confirm:()=>false});
- new vm.Script(read('js/app.js')).runInContext(context);
+ new vm.Script(read('js/food.js')).runInContext(context);new vm.Script(read('js/app.js')).runInContext(context);
  el('totalG').valueAsNumber=120;el('nbParts').valueAsNumber=8;
  vm.runInContext('doCalc()',context);
  assert.equal(el('resG').textContent,'15.0 g');assert.ok(el('calcResult').classList.contains('show'));
@@ -35,7 +35,7 @@ function fixture(source){
  function byId(id){if(!ids.has(id))ids.set(id,element());return ids.get(id);}
  const safeStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,String(v)),removeItem:k=>storage.delete(k)};
  const context=vm.createContext({document:{getElementById:byId,querySelectorAll:()=>[],createElement:element},safeStorage,localStorage:safeStorage,confirm:()=>false});
- new vm.Script(source).runInContext(context,{timeout:1000});
+ new vm.Script(read('js/food.js')).runInContext(context);new vm.Script(source).runInContext(context,{timeout:1000});
  const first=()=>byId('recGrid').children[0].children[3];
  const count=()=>JSON.parse(storage.get('ac_favs')||'[]').length;
  first().handlers.click();first().handlers.click();const afterDouble=count();
@@ -56,9 +56,9 @@ test('local chef returns the selected recipe and does not request network',()=>{
  const ids=new Map();
  function el(id){if(!ids.has(id))ids.set(id,{textContent:'',value:'',style:{},classList:{add(){},remove(){},toggle(){}},addEventListener(){},append(){},replaceChildren(){}});return ids.get(id);}
  const ctx=vm.createContext({document:{getElementById:el,querySelectorAll:()=>[],createElement:()=>el(Symbol())},safeStorage:{getItem:()=>null,setItem:()=>true},fetch:()=>assert.fail('network prohibited')});
- new vm.Script(read('js/app.js')).runInContext(ctx);
+ new vm.Script(read('js/food.js')).runInContext(ctx);new vm.Script(read('js/app.js')).runInContext(ctx);
  for(const [category,title] of [['Goûter','Cookies express'],['Fête','Layer Cake'],['Fruit','Nuage Framboise'],['Chocolat','Brownie Avocat']]){
-  el('chefCategory').value=category;vm.runInContext('suggestRecipe()',ctx);assert.ok(el('chefSuggestion').textContent.startsWith(title));assert.match(el('chefSuggestion').textContent,/Allergène/);
+  el('chefCategory').value=category;vm.runInContext('Math.random=()=>0',ctx);vm.runInContext('suggestRecipe()',ctx);assert.ok(el('chefSuggestion').textContent.startsWith(title));assert.match(el('chefSuggestion').textContent,/Allergène/);
  }
  assert.equal(vm.runInContext("RECETTES.every(r=>r.details.includes(' g '))",ctx),true);
 });
@@ -70,4 +70,18 @@ test('storage quota failure preserves current session value instead of stale per
  assert.equal(s.setItem('ac_favs','new'),false);assert.equal(s.getItem('ac_favs'),'new');
  assert.equal(s.removeItem('ac_favs'),false);assert.equal(s.getItem('ac_favs'),null);
  fail=false;assert.equal(s.setItem('ac_favs','recovered'),true);assert.equal(s.getItem('ac_favs'),'recovered');
+});
+
+test('food exclusions and carbohydrate arithmetic reject unknowns and invalid input',()=>{
+ const ctx=vm.createContext({});new vm.Script(read('js/food.js')).runInContext(ctx);new vm.Script(read('js/ciqual.js')).runInContext(ctx);
+ assert.equal(vm.runInContext("foodAllows({titre:'Cookies express',details:'farine'},['gluten'],[])",ctx),false);
+ assert.equal(vm.runInContext("foodAllows({titre:'Compote pomme-poire',details:'pommes'},[],['pomme'])",ctx),false);
+ assert.equal(vm.runInContext("foodAllows({titre:'unknown',details:''},[],[])",ctx),false);
+ assert.equal(vm.runInContext("foodCarbs([{mass:150,carbs:20,sugars:10},{mass:50,carbs:40,sugars:null}],2).per",ctx),25);
+ assert.equal(vm.runInContext("foodCarbs([{mass:10,carbs:null,sugars:null}],1)",ctx),null);
+ assert.equal(vm.runInContext("foodCarbs([{mass:10,carbs:10,sugars:20}],1)",ctx),null);
+ assert.equal(vm.runInContext("foodCarbs([{mass:10,carbs:10,sugars:null}],1).sugars",ctx),null);
+ const data=JSON.parse(read('data/ciqual-2025.json'));ctx.catalog=data;
+ assert.equal(vm.runInContext('validateCiqual(catalog).length',ctx),3484);
+ assert.ok(data.foods.some(f=>f[2]!==null&&f[2]>0));
 });

@@ -27,3 +27,7 @@ Local culinary portion arithmetic and dessert ideas. Insulin calculations have b
 ## Historique
 
 Les constats antérieurs sont conservés dans l'historique Git du README. Les licences existantes restent inchangées.
+
+## Données alimentaires
+
+Anses. 2025. Table de composition nutritionnelle des aliments Ciqual 2025. https://doi.org/10.57745/RDMHWY — licence ouverte Etalab 2.0. Projection locale des 3 484 aliments, glucides et sucres pour 100 g. Les traces et valeurs qualifiées ou manquantes restent inconnues, jamais zéro. Le fichier source est contrôlé par son MD5 officiel. Le profil d'exclusions est uniquement en mémoire de session ; il ne certifie pas la sécurité allergénique. Les recettes restent indicatives et non testées. Aucun calcul de dose.
