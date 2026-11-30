@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('all seven source assets fit the Autopilot limit; script order preserved',()=>{
  const html=read('index.html');
- const paths=['index.html','styles/base.css','styles/components.css','styles/guide.css','js/storage.js','js/food.js','js/ciqual.js','js/app.js','js/food-init.js','js/chef-recipes.js','js/chef-ui.js','js/culinary-library.js','js/off-data.js','js/off-ui.js','js/guide.js','styles/food.css'];
+ const paths=['index.html','styles/base.css','styles/components.css','styles/guide.css','js/storage.js','js/food.js','js/ciqual.js','js/app.js','js/food-init.js','js/chef-recipes.js','js/chef-ui.js','js/culinary-library.js','js/off-data.js','js/off-ui.js','js/guide.js','js/studio-ui.js','styles/food.css','styles/studio.css','styles/studio-components.css'];
  for(const p of paths)assert.ok(Buffer.byteLength(read(p))<=8000,p);
  assert.deepEqual([...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]),paths.filter(p=>p.endsWith('.js')));
  for(const p of paths.slice(1,4))assert.ok(html.includes('href="'+p+'"'));

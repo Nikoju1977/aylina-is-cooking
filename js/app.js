@@ -1,5 +1,5 @@
 
-        const SCREENS=['calc','ia','rec','fav'];
+        const SCREENS=['calc','ia','rec','fav','home','profile','scan','library'];
         function goTab(tab) {
             if(!SCREENS.includes(tab))return;
             SCREENS.forEach(k=>document.getElementById('screen-'+k).classList.toggle('active',k===tab));

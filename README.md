@@ -43,3 +43,7 @@ Sept familles originales avec variantes, calcul Ciqual et profil d'exclusion ind
 ### Inspirations open source (sans code repris)
 
 [Grocy](https://github.com/grocy/grocy) (MIT), [recipe-scrapers](https://github.com/hhursev/recipe-scrapers) (MIT), [Cooklang](https://github.com/cooklang/cooklang-rs) (MIT), [Mealie](https://github.com/mealie-recipes/mealie) et [KitchenOwl](https://github.com/TomBursch/kitchenowl) (AGPL). Liste de courses indicative dérivée des ingrédients sélectionnés, en excluant les noms exacts saisis dans le placard. Aucun fork ou import de code tiers revendiqué.
+
+## Interface Studio
+
+Huit modes : accueil, chef, recettes, nutrition, scanner, profil, favoris, bibliothèque. Navigation responsive, thème clair/sombre local, aucun chargement de police distante. Les fonctions de calcul et les garde-fous existants sont conservés. Captures Chromium et tests de navigation dans la CI ; pas de validation sur appareil physique.

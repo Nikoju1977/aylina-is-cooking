@@ -83,3 +83,9 @@ jobs:
           python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/aylina-http.log 2>&1 &
           sleep 2
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/aylina-browser/node_modules/playwright/index.mjs" node tests/off-browser.mjs
+      - name: Preserve UI screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: aylina-ui-evidence
+          path: ui-evidence/

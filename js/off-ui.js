@@ -71,7 +71,7 @@ function initOff(){
  for(const id of ['offAmount','offUnit','offConfirm'])$(id).addEventListener('input',()=>set('offResult','Valeurs modifiées : recalculer.'));
  $('offCalc').onclick=()=>{const v=offPortion(product,$('offAmount').valueAsNumber,$('offUnit').value,$('offConfirm').checked);set('offResult',v?'Glucides consommés : '+fmt(v.carbs)+' ; dont sucres : '+fmt(v.sugars)+'. Estimation alimentaire, pas une dose.':'Vérifiez la quantité, les valeurs et leur unité sur l’emballage.');};
  document.addEventListener('aylina:food-profile',review);
- document.addEventListener('aylina:tab',e=>{if(e.detail!=='calc')stop();});
+ document.addEventListener('aylina:tab',e=>{if(e.detail!=='scan')stop();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
  window.addEventListener('pagehide',()=>{stop();cancel();});
 }
