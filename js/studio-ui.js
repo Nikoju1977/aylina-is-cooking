@@ -19,8 +19,7 @@
  const lib=[...$('screen-ia').querySelectorAll('.food-panel')].find(x=>x.querySelector('h2')?.textContent==='Bibliothèque culinaire ouverte');
  if(lib)$('screen-library').append(lib);
  const chef=$('adaptiveChef');$('screen-ia').insertBefore(chef,$('screen-ia').children[1]);
- const legacy=$('chefCategory').closest('.card');const privacy=$('clearOldProfile');const privacyNotice=$('privacyNotice');
- const privacyCard=element('section','food-panel');privacyCard.append(element('h2','','Confidentialité'),privacy,privacyNotice);$('screen-profile').append(privacyCard);
+ const legacy=element('div','privacy-legacy');legacy.id='legacyPrivacy';legacy.hidden=true;legacy.append($('clearOldProfile'),$('privacyNotice'));$('screen-profile').append(legacy);
  const nav=document.querySelector('.tab-bar');nav.setAttribute('aria-label','Modes Aylina');
  nav.replaceChildren();SCREENS.splice(0,SCREENS.length,...order);
  for(const k of SCREENS){const b=element('button','tab-item'+(k==='ia'?' tab-ia':''));b.type='button';b.dataset.mode=k;const i=element('span','tab-icon');i.innerHTML=svg(k);const l=element('span','tab-label',meta[k][0]);if(k==='fav')l.id='favBadge';b.append(i,l);b.onclick=()=>goTab(k);nav.append(b);}

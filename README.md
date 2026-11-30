@@ -67,3 +67,7 @@ Dans Profil, télécharger la copie. Le service worker met en cache uniquement u
 ## Détection complémentaire des allergènes
 
 Dictionnaire indicatif français/anglais et synonymes d'exclusions personnelles. Les correspondances lexicales de l'étiquette sont distinctes des allergènes et traces déclarés par Open Food Facts. Liste non exhaustive ; des faux positifs et négatifs sont possibles, y compris ingrédients végétaux au nom ambigu. Ne pas déduire une absence d'allergène d'une absence de correspondance. Catégories de référence : règlement UE 1169/2011 annexe II (https://eur-lex.europa.eu/eli/reg/2011/1169/oj/fra). Aucun diagnostic ni certification.
+
+### Confidentialité mobile
+
+Une section unique. La commande de suppression de l'ancien profil n'apparaît que si des données anciennes sont détectées (ou si le stockage ne peut être vérifié). Elle ne supprime pas les favoris ni les exclusions de session. Le bouton d'aide conserve un espace indépendant du logo et du thème. Les tests navigateur vérifient les deux positions du bouton à cinq largeurs.
