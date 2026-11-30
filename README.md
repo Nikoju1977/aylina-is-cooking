@@ -39,3 +39,7 @@ Source : https://world.openfoodfacts.org/ — base sous ODbL 1.0, https://world.
 ## Laboratoire culinaire
 
 Sept familles originales avec variantes, calcul Ciqual et profil d'exclusion indicatif. Bibliothèque de liens externes (Wikilivres CC BY-SA, Gutenberg, Escoffier, Farmer) : aucun texte de livre copié, aucune source externe approuvée pour allergies. Modèle local facultatif via copier-coller d'un prompt et réponse JSON strictement limitée aux options autorisées ; aucun modèle embarqué. Recettes non testées en cuisine.
+
+### Inspirations open source (sans code repris)
+
+[Grocy](https://github.com/grocy/grocy) (MIT), [recipe-scrapers](https://github.com/hhursev/recipe-scrapers) (MIT), [Cooklang](https://github.com/cooklang/cooklang-rs) (MIT), [Mealie](https://github.com/mealie-recipes/mealie) et [KitchenOwl](https://github.com/TomBursch/kitchenowl) (AGPL). Liste de courses indicative dérivée des ingrédients sélectionnés, en excluant les noms exacts saisis dans le placard. Aucun fork ou import de code tiers revendiqué.

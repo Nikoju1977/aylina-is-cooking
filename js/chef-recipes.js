@@ -29,6 +29,11 @@ function chefCompute(recipe,chosen,parts,catalog){
  }
  const nutrition=foodCarbs(ingredients,parts);return nutrition?{ingredients,nutrition}:null;
 }
+// Match only complete ingredient names, never infer allergy safety from pantry contents.
+function chefShopping(ingredients,pantry){
+ const have=new Set(pantry.map(foodNormalize).filter(Boolean));
+ return ingredients.filter(i=>!have.has(foodNormalize(i.name)));
+}
 function chefModelChoice(raw,recipe,choices){
  if(typeof raw!=='string'||raw.length>2000)return null;
  try{const x=JSON.parse(raw);if(!x||Object.keys(x).sort().join(',')!=='options,recipe'||x.recipe!==recipe.id||!Array.isArray(x.options)||x.options.length!==choices.length)return null;

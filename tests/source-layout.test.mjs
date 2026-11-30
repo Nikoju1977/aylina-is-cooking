@@ -130,3 +130,9 @@ test('adaptive chef: exclusions, source IDs, scaling and restricted model output
  ctx.bad=JSON.stringify({recipe:'gateau',options:[0,1,0,0,0]});assert.equal(run('chefModelChoice(bad,cake,opts)'),null);
  ctx.bad=JSON.stringify({recipe:'gateau',options:[0,0,0,0,0],extra:'unsafe'});assert.equal(run('chefModelChoice(bad,cake,opts)'),null);
 });
+
+test('shopping list excludes only exact normalized pantry names',()=>{
+ const ctx=vm.createContext({});for(const p of ['js/food.js','js/chef-recipes.js'])new vm.Script(read(p)).runInContext(ctx);
+ assert.equal(vm.runInContext("chefShopping([{name:'Pomme épluchée'},{name:'Farine de riz'}],['pomme epluchee']).length",ctx),1);
+ assert.equal(vm.runInContext("chefShopping([{name:'Farine de riz'}],['farine']).length",ctx),1);
+});
