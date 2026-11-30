@@ -34,7 +34,7 @@ function offPortion(p,amount,unit,confirmed){
 async function offLookup(code,fetcher=globalThis.fetch,signal){
  if(offBarcode(code)!==code)throw Error('Code-barres invalide');
  const fields='code,product_name,product_name_fr,brands,ingredients_text,ingredients_text_fr,allergens_tags,traces_tags,nutriments,last_modified_t';
- const response=await fetcher('https://world.openfoodfacts.org/api/v2/product/'+code+'.json?fields='+fields+'&lc=fr',{signal,credentials:'omit',referrerPolicy:'no-referrer',headers:{'Accept':'application/json'}});
+ const response=await fetcher('https://world.openfoodfacts.org/api/v2/product/'+code+'.json?fields='+fields+'&lc=fr&app_name=AylinaIsCooking&app_version=1.0&app_platform=Web',{signal,credentials:'omit',referrerPolicy:'no-referrer',headers:{'Accept':'application/json'}});
  if(response.status===404)return null;
  if(!response.ok)throw Error('Service indisponible (HTTP '+response.status+')');
  return offRead(await response.json(),code);
