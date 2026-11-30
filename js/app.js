@@ -53,20 +53,22 @@
  {titre:'Layer Cake',cat:'Fête',details:'8 parts · 175 °C · 25 à 30 min\n3 œufs, 120 g sucre, 120 g farine, 1 c. à café levure, 250 g mascarpone, 150 g crème entière froide, 150 g fraises.\nFouetter œufs et sucre, incorporer farine et levure. Cuire dans un moule de 18 cm. Refroidir et couper en deux. Fouetter crème et mascarpone ; garnir avec les fraises lavées. Réfrigérer.\nAllergènes : blé, œuf, lait.'},
  {titre:'Nuage Framboise',cat:'Fruit',details:'4 verrines · sans cuisson\n200 g framboises, 250 g fromage blanc, 100 g crème entière froide, 20 g sucre.\nÉcraser les fruits, fouetter la crème, incorporer au fromage blanc sucré. Répartir en couches et conserver au frais.\nAllergène : lait.'},
  {titre:'Brownie Avocat',cat:'Chocolat',details:'8 parts · 175 °C · 20 à 25 min\n150 g avocat mûr écrasé, 120 g chocolat noir, 2 œufs, 70 g sucre, 60 g farine.\nFaire fondre le chocolat, mélanger avec avocat, œufs et sucre, incorporer la farine. Cuire dans un moule de 20 cm puis refroidir.\nAllergènes à vérifier : œuf, blé, lait ou soja éventuels du chocolat.'}
+ ,{titre:'Compote pomme-poire',cat:'Fruit',details:'4 portions · 15 à 20 min\n300 g pommes, 300 g poires, un peu d’eau. Éplucher, couper, cuire à feu doux puis écraser. Sans sucre ajouté ; contient naturellement des glucides. Allergènes : vérifier les fruits selon votre profil et les traces.'}
  ];
  function suggestRecipe(){
   const category=document.getElementById('chefCategory').value;
-  const pool=RECETTES.filter(r=>!category||r.cat===category);
+  const pool=RECETTES.filter(r=>(!category||r.cat===category)&&foodAllows(r));
   const recipe=pool[Math.floor(Math.random()*pool.length)];
-  document.getElementById('chefSuggestion').textContent=recipe?recipe.titre+' — '+recipe.details:'Aucune recette pour ce choix.';
+  document.getElementById('chefSuggestion').textContent=recipe?recipe.titre+' — '+recipe.details:'Aucune recette retenue. Ne pas lever une exclusion pour obtenir un résultat.';
  }
         function renderRec(){
             const grid=document.getElementById('recGrid');grid.replaceChildren();
-            RECETTES.forEach(r=>{
+            const allowed=RECETTES.filter(r=>foodAllows(r));if(!allowed.length)grid.textContent='Aucune recette retenue par le filtre.';
+            allowed.forEach(r=>{
                 const card=document.createElement('div');card.className='rec-card';
                 const label=document.createElement('span');label.className='cat-tag';label.textContent=r.cat;
                 const title=document.createElement('div');title.className='rec-titre';title.textContent=r.titre;
-                const note=document.createElement('p');note.textContent='Idée de dessert — ingrédients, portions et allergènes à vérifier.';
+                const note=document.createElement('p');note.textContent='Filtre indicatif : vérifier ingrédients, traces et contamination croisée.';
                 const btn=document.createElement('button');btn.type='button';
                 const isSaved=()=>favs.some(f=>f.text===r.titre);
                 const sync=()=>{btn.disabled=isSaved();btn.textContent=btn.disabled?'Enregistré':'Garder';};
