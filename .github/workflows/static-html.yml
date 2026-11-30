@@ -70,3 +70,5 @@ jobs:
                   assert isinstance(data, dict) and data.get("name"), f"Invalid app name in {name}"
           print("Static HTML, accessibility metadata and PWA manifests verified. Runtime behavior is not tested.")
           PY
+      - name: Verify modular source and portion arithmetic
+        run: node --test tests/source-layout.test.mjs
