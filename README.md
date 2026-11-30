@@ -51,3 +51,7 @@ Huit modes : accueil, chef, recettes, nutrition, scanner, profil, favoris, bibli
 ### Index et charge glycémiques
 
 Saisie manuelle d'une mesure documentée pour le même aliment et la même préparation, sur l'échelle glucose=100. CG=IG×glucides disponibles de la portion/100. Sources : https://glycemicindex.com/faqs/ et https://glycemicindex.com/2021/11/how-to-enjoy-a-moderate-glycemic-load-diet/. Aucun IG inventé, aucune base IG copiée, aucune décision thérapeutique. Recherche des recettes, illustrations génériques et rappel des exclusions.
+
+## IA culinaire locale facultative
+
+SmolLM2-135M-Instruct (Apache 2.0), export ONNX MHA q4 révision 37bbe7146c8153dea2e8dbaa85184461ce8124a3, Transformers.js 3.8.1 (chargement CDN jsDelivr). Poids 182 Mo hors runtime. Téléchargement après confirmation, calcul WASM dans un worker local, pas d'API d'inférence, pas de compte. Les fichiers publics et métadonnées réseau ordinaires sont téléchargés auprès de jsDelivr et Hugging Face. Le prompt n'inclut ni profil, ni données médicales, ni texte personnel. Le modèle généraliste ne fait que sélectionner un numéro de variante préfiltrée ; le calcul Ciqual reste déterministe. Une réponse invalide ne modifie rien. Les tests de contrat navigateur simulent le worker ; la qualité réelle de génération et la compatibilité des appareils nécessitent un test réel. Sources : https://huggingface.co/onnx-community/SmolLM2-135M-Instruct-ONNX-MHA et https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct.

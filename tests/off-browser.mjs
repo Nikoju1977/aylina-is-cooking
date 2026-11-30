@@ -46,6 +46,13 @@ try{
  assert.match(await cake.locator('.chef-output').innerText(),/Huile de colza/);
  assert.match(await cake.locator('.chef-output').innerText(),/Glucides estimés/);
  assert.match(await cake.locator('.chef-output summary').innerText(),/4 ingrédients/);
+ await page.evaluate(()=>{window.confirm=()=>true;window.Worker=class{postMessage(m){setTimeout(()=>this.onmessage({data:{id:m.id,type:'result',text:'3'}}),0);}terminate(){}};});
+ await cake.locator('details').last().locator('summary').click();
+ await cake.locator('.culinary-ai-start').click();
+ await page.waitForFunction(()=>document.querySelector('[data-recipe=gateau] .culinary-ai-status').textContent.includes('recalculée'));
+ assert.equal(await cake.locator('select').last().inputValue(),'2');
+ await cake.locator('select').last().selectOption('0');
+ console.log('LOCAL_AI_CONTRACT_OK: simulated worker result validated and nutrition recomputed');
  const initial=await cake.locator('.chef-output').innerText();
  await cake.locator('select').last().selectOption('2');
  assert.notEqual(await cake.locator('.chef-output').innerText(),initial);

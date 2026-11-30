@@ -1,0 +1,27 @@
+name: Real local culinary AI smoke
+on:
+  pull_request:
+    paths:
+      - 'js/culinary-ai*.js'
+      - 'tests/local-ai-real.mjs'
+      - '.github/workflows/local-ai-real.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install Chromium runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/aylina-browser" --no-save --ignore-scripts playwright@1.65.0
+          node "$RUNNER_TEMP/aylina-browser/node_modules/playwright/cli.js" install chromium
+      - name: Genuine browser model inference, no mock or API key
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/aylina-http.log 2>&1 &
+          sleep 2
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/aylina-browser/node_modules/playwright/index.mjs" node tests/local-ai-real.mjs

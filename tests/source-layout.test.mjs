@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('all seven source assets fit the Autopilot limit; script order preserved',()=>{
  const html=read('index.html');
- const paths=['index.html','styles/base.css','styles/components.css','styles/guide.css','js/storage.js','js/food.js','js/ciqual.js','js/app.js','js/food-init.js','js/chef-recipes.js','js/chef-ui.js','js/culinary-library.js','js/off-data.js','js/off-ui.js','js/guide.js','js/studio-ui.js','js/discovery.js','js/glycemic.js','styles/discovery.css','styles/food.css','styles/studio.css','styles/studio-components.css'];
+ const paths=['index.html','styles/base.css','styles/components.css','styles/guide.css','js/storage.js','js/food.js','js/ciqual.js','js/app.js','js/food-init.js','js/chef-recipes.js','js/culinary-ai.js','js/chef-ui.js','js/culinary-library.js','js/off-data.js','js/off-ui.js','js/guide.js','js/studio-ui.js','js/discovery.js','js/glycemic.js','styles/discovery.css','styles/food.css','styles/studio.css','styles/studio-components.css'];
  for(const p of paths)assert.ok(Buffer.byteLength(read(p))<=8000,p);
  assert.deepEqual([...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]),paths.filter(p=>p.endsWith('.js')));
  for(const p of paths.slice(1,4))assert.ok(html.includes('href="'+p+'"'));
@@ -138,3 +138,7 @@ test('shopping list excludes only exact normalized pantry names',()=>{
 });
 
 test('glycemic rating requires a matching documented source and handles thresholds',()=>{const c=vm.createContext({});new vm.Script(read('js/glycemic.js')).runInContext(c);const run=s=>vm.runInContext(s,c);assert.equal(run("glycemicRating(55,20,true,'study').gl"),11);assert.equal(run("glycemicRating(55,20,true,'study').giClass"),'Faible');assert.equal(run("glycemicRating(56,20,true,'study').giClass"),'Modéré');assert.equal(run("glycemicRating(70,30,true,'study').glClass"),'Élevée');assert.equal(run("glycemicRating(50,20,true,'study').glClass"),'Faible');assert.equal(run("glycemicRating(50,20,false,'study')"),null);assert.equal(run("glycemicRating(50,20,true,'')"),null);assert.equal(run("glycemicRating(NaN,20,true,'study')"),null);assert.equal(run("glycemicRating(50,-1,true,'study')"),null);});
+
+test('local model accepts only a numbered allowed variant',()=>{const c=vm.createContext({});new vm.Script(read('js/culinary-ai.js')).runInContext(c);const run=s=>vm.runInContext(s,c);assert.equal(run("culinaryVariants([[1,2],[3,4]]).length"),4);assert.equal(run("JSON.stringify(culinaryAiSelection(' 2 ',[[0,0],[0,1]]))"),'[0,1]');for(const v of ['0','3','2 extra','{bad}','-1']){c.raw=v;assert.equal(run("culinaryAiSelection(raw,[[0],[1]])"),null);}assert.equal(run("culinaryVariants(Array.from({length:8},()=>[1,2,3])).length"),0);});
+
+test('AI worker source parses and stays within the review limit',()=>{const s=read('js/culinary-ai-worker.js');assert.ok(Buffer.byteLength(s)<=8000);new vm.Script(s);});
