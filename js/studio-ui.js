@@ -31,7 +31,7 @@
  mode.onclick=()=>{dark=!dark;theme();try{localStorage.setItem('aylina-theme',dark?'dark':'light');}catch{}};theme();
  const home=$('screen-home');const banner=element('section','studio-welcome');banner.append(element('span','studio-kicker','CUISINE PERSONNALISÉE'),element('h2','','Le plaisir de cuisiner, avec vos contraintes.'),element('p','','Recettes modulables, données Ciqual et lecture des emballages.'));
  const cta=element('button','studio-primary','Créer une recette');cta.type='button';cta.onclick=()=>goTab('ia');banner.append(cta);home.append(banner);
- const stats=element('div','studio-stats');for(const [v,t] of [['3 484','Aliments Ciqual'],['14','Catégories d’allergènes'],['7','Familles adaptatives']]){const e=element('div');e.append(element('strong','',v),element('span','',t));stats.append(e);}home.append(stats);
+ const stats=element('div','studio-stats');for(const [v,t] of [['3 484','Aliments Ciqual'],['14','Catégories d’allergènes'],[String(CHEF_RECIPES.length),'Familles adaptatives']]){const e=element('div');e.append(element('strong','',v),element('span','',t));stats.append(e);}home.append(stats);
  const grid=element('div','studio-grid');for(const k of order.slice(1)){const b=element('button','studio-tile');b.type='button';const i=element('span','studio-tile-icon');i.innerHTML=svg(k);b.append(i,element('strong','',meta[k][0]),element('span','',meta[k][2]));b.onclick=()=>goTab(k);grid.append(b);}home.append(grid);
  const warning=element('p','studio-note','Outil culinaire : vérifiez les étiquettes, les traces et les quantités. Aucun calcul de dose ou garantie allergénique.');home.append(warning);
  const oldGo=goTab;

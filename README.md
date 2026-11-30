@@ -75,3 +75,7 @@ Une section unique. La commande de suppression de l'ancien profil n'apparaît qu
 ### Recherche de recettes
 
 Pudding de riz au coco dans le carnet et le chef, synonymes de recherche, état vide explicite et transfert vers le chef sans lever les exclusions. Proposition originale non testée ; le calcul du chef repose sur Ciqual. La noix de coco n'est pas une catégorie de fruits à coque de l'annexe II du règlement UE, mais peut faire l'objet d'une exclusion individuelle.
+
+### Catalogue partagé
+
+13 familles adaptatives dont six nouvelles propositions originales : verrines mangue, ananas rôti, coulis de myrtilles, galettes carotte, fondant patate douce cacao, pancakes riz-banane. Le carnet affiche les propositions du chef sans dupliquer leurs listes d'ingrédients. Recherche, favoris, portions et exclusions conservés. Références Ciqual vérifiées, recettes non testées en cuisine ; pas de garantie allergénique ni d'IG mesuré.

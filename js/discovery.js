@@ -8,8 +8,24 @@
  const cl=el('label','','Catégorie'),cat=el('select');cat.id='recipeCategory';for(const val of ['','Fruit','Goûter','Chocolat','Fête']){const o=el('option','',val||'Toutes');o.value=val;cat.append(o);}cl.append(cat);
  const status=el('p','discovery-status');status.id='recipeCount';status.setAttribute('role','status');filter.append(label,cl,status);screen.insertBefore(filter,grid);
  const empty=el('section','recipe-empty');empty.id='recipeEmpty';empty.hidden=true;const why=el('p');const actions=el('div','recipe-empty-actions');const reset=el('button','','Effacer la recherche');reset.type='button';reset.onclick=()=>{search.value='';cat.value='';filterCards();};const chefButton=el('button','','Chercher une variante avec le chef');chefButton.type='button';chefButton.onclick=()=>{goTab('ia');$('adaptiveSearch').value=search.value;$('adaptiveCategory').value=cat.value;$('adaptiveSuggest').click();};actions.append(reset,chefButton);empty.append(why,actions);grid.after(empty);
- function filterCards(){let n=0;for(const card of grid.querySelectorAll('.rec-card')){const title=card.querySelector('.rec-titre').textContent,category=card.querySelector('.cat-tag').textContent;const match=(!cat.value||cat.value===category)&&recipeSearchMatches(title,search.value);card.hidden=!match;if(match)n++;}status.textContent=n+' recette(s) après exclusions et recherche.';empty.hidden=n!==0;why.textContent=RECETTES.some(r=>(!cat.value||r.cat===cat.value)&&recipeSearchMatches(r.titre,search.value))?'Les recettes correspondantes sont écartées par vos exclusions.':'Aucune recette du carnet ne correspond à cette recherche.';why.textContent+=' Vos exclusions restent actives.';}
- const orig=renderRec;renderRec=function(){orig();for(const card of grid.querySelectorAll('.rec-card')){card.prepend(art(card.querySelector('.cat-tag').textContent));card.append(el('p','gi-unknown','IG / CG : non mesurés.'));if(card.querySelector('.rec-titre').textContent==='Pudding de riz au coco'){const btn=el('button','','Adapter et calculer les portions');btn.type='button';btn.onclick=()=>{goTab('ia');$('adaptiveSearch').value='pudding';$('adaptiveCategory').value='Goûter';$('adaptiveSuggest').click();};card.append(btn);}}filterCards();};
+ function filterCards(){let n=0;for(const card of grid.querySelectorAll('.rec-card')){const title=card.querySelector('.rec-titre').textContent,category=card.querySelector('.cat-tag').textContent;const match=(!cat.value||cat.value===category)&&recipeSearchMatches(title,search.value);card.hidden=!match;if(match)n++;}status.textContent=n+' recette(s) après exclusions et recherche.';empty.hidden=n!==0;why.textContent=(RECETTES.some(r=>(!cat.value||r.cat===cat.value)&&recipeSearchMatches(r.titre,search.value))||CHEF_RECIPES.some(r=>!adaptiveTitles.has(r.id)&&(!cat.value||r.cat===cat.value)&&recipeSearchMatches(r.title,search.value)))?'Les recettes correspondantes sont écartées par vos exclusions.':'Aucune recette du carnet ne correspond à cette recherche.';why.textContent+=' Vos exclusions restent actives.';}
+ function openChef(recipe){goTab('ia');$('adaptiveSearch').value=recipe.title;$('adaptiveCategory').value=recipe.cat;$('adaptiveSuggest').click();}
+ // The adaptive catalog is displayed directly, without copying ingredient lists.
+ const adaptiveTitles=new Set(['compote','riz']);
+ function appendAdaptive(){
+  for(const recipe of CHEF_RECIPES){
+   if(adaptiveTitles.has(recipe.id)||!chefChoices(recipe,foodExclusions,foodTerms))continue;
+   const card=el('div','rec-card');card.dataset.adaptive=recipe.id;
+   card.append(el('span','cat-tag',recipe.cat),el('div','rec-titre',recipe.title),el('p','','Proposition adaptative : vérifier ingrédients, traces et contamination croisée.'));
+   const save=el('button','','Garder');save.type='button';
+   const sync=()=>{save.disabled=favs.some(f=>f.text===recipe.title);save.textContent=save.disabled?'Enregistré':'Garder';};
+   save.onclick=()=>{if(!favs.some(f=>f.text===recipe.title)){favs.unshift({text:recipe.title,date:new Date().toLocaleDateString()});persistFavs();}sync();};sync();
+   const btn=el('button','','Adapter et calculer les portions');btn.type='button';btn.onclick=()=>openChef(recipe);
+   card.append(save,btn);grid.append(card);
+  }
+  if(grid.querySelector('.rec-card'))for(const node of [...grid.childNodes])if(node.nodeType===3)node.remove();
+ }
+ const orig=renderRec;renderRec=function(){orig();appendAdaptive();for(const card of grid.querySelectorAll('.rec-card')){card.prepend(art(card.querySelector('.cat-tag').textContent));card.append(el('p','gi-unknown','IG / CG : non mesurés.'));if(card.querySelector('.rec-titre').textContent==='Pudding de riz au coco'){const btn=el('button','','Adapter et calculer les portions');btn.type='button';btn.onclick=()=>{goTab('ia');$('adaptiveSearch').value='pudding';$('adaptiveCategory').value='Goûter';$('adaptiveSuggest').click();};card.append(btn);}}filterCards();};
  search.addEventListener('input',filterCards);cat.addEventListener('change',filterCards);renderRec();
  const messages=[];
  for(const key of ['home','ia','rec','scan','profile']){
