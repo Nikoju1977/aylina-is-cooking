@@ -35,10 +35,10 @@
         </div>
     </div>
 
-    <div class="screen" id="screen-ia">
+    <div class="screen" id="screen-ia" style="overflow-y:auto">
         <div class="hero"><span class="hero-emoji">🧑‍🍳</span><h1>Chef créatif</h1><p>Idées culinaires locales</p></div>
         <div style="padding:0 20px;max-width:600px;margin:0 auto">
-            <div class="card"><p>Chef local : sélection parmi les recettes intégrées, sans IA distante, microphone ni transfert de données.</p><div class="ig"><label for="chefCategory">Envie de…</label><select id="chefCategory"><option value="">Surprise</option><option>Goûter</option><option>Fête</option><option>Fruit</option><option>Chocolat</option></select></div><button class="btn-p" type="button" onclick="suggestRecipe()">Trouver un dessert</button><p id="chefSuggestion" role="status" style="white-space:pre-wrap;margin:12px 0"></p><p>Recettes indicatives non testées en cuisine ; vérifier ingrédients, cuisson et allergènes.</p>
+            <div class="card"><p>Chef local : sélection parmi les recettes intégrées, sans IA distante, microphone ni transfert de données.</p><div class="ig"><label for="chefCategory">Envie de…</label><select id="chefCategory" style="font:inherit;padding:12px;border-radius:10px;background:var(--bg2);color:var(--text);border:1px solid var(--border-c)"><option value="">Surprise</option><option>Goûter</option><option>Fête</option><option>Fruit</option><option>Chocolat</option></select></div><button class="btn-p" type="button" onclick="suggestRecipe()">Trouver un dessert</button><p id="chefSuggestion" role="status" style="white-space:pre-wrap;margin:12px 0"></p><p>Recettes indicatives non testées en cuisine ; vérifier ingrédients, cuisson et allergènes.</p>
             <button class="btn-p" id="clearOldProfile" type="button">Effacer l’ancien profil et sa clé enregistrée</button><p id="privacyNotice" role="status" aria-live="polite"></p></div>
         </div>
     </div>
