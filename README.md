@@ -63,3 +63,7 @@ Projection de cinq nutriments depuis le même classeur Ciqual 2025, MD5 officiel
 ## Mode hors connexion volontaire
 
 Dans Profil, télécharger la copie. Le service worker met en cache uniquement une liste fermée de fichiers publics, incluant les deux catalogues Ciqual. Chaque fichier est contrôlé contre son empreinte Git (cohérence de version, pas une authentification indépendante). Une copie incomplète ne s'active pas. Aucun produit scanné, profil ni résultat personnel en cache. Open Food Facts reste en ligne uniquement. La nouvelle copie attend la fermeture des fenêtres de l'ancienne version. Pour chaque changement d'un fichier public, exécuter `node scripts/refresh-offline.mjs` et committer `offline-version.js` ; la CI vérifie sa concordance. Suppression ciblée du cache et désinscription. Origine partagée GitHub Pages : pas d'isolation forte entre apps du même compte. Le stockage navigateur peut être purgé par le système.
+
+## Détection complémentaire des allergènes
+
+Dictionnaire indicatif français/anglais et synonymes d'exclusions personnelles. Les correspondances lexicales de l'étiquette sont distinctes des allergènes et traces déclarés par Open Food Facts. Liste non exhaustive ; des faux positifs et négatifs sont possibles, y compris ingrédients végétaux au nom ambigu. Ne pas déduire une absence d'allergène d'une absence de correspondance. Catégories de référence : règlement UE 1169/2011 annexe II (https://eur-lex.europa.eu/eli/reg/2011/1169/oj/fra). Aucun diagnostic ni certification.

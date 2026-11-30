@@ -13,8 +13,8 @@ const CHEF_RECIPES=[
  {id:'riz',title:'Crème de riz façon dessert',cat:'Goûter',parts:4,slots:[[['rice',45]],[['coconut',350]],[['water',100]],[['cocoa',12],['cinnamon',1]],[['sugar',15],['sugar',0]]],steps:'Délayer la farine de riz dans les liquides froids. Ajouter les autres ingrédients, cuire doucement en remuant jusqu’à épaississement et cuisson complète. Refroidir et réfrigérer.'}
 ];
 function chefChoices(recipe,excluded,terms){
- if(!recipe||excluded.some(x=>!Object.hasOwn(FOOD_ALLERGENS,x))||terms.some(t=>foodNormalize(t)&&foodNormalize(recipe.title).includes(foodNormalize(t))))return null;
- const choices=recipe.slots.map(slot=>slot.filter(o=>{const ing=CHEF_INGREDIENTS[o[0]];return ing&&(o[1]===0||(!ing[2].some(x=>excluded.includes(x))&&!terms.some(t=>foodNormalize(t)&&foodNormalize(ing[1]).includes(foodNormalize(t)))));}));
+ if(!recipe||excluded.some(x=>!Object.hasOwn(FOOD_ALLERGENS,x))||terms.some(t=>foodTermMatch(t,recipe.title)))return null;
+ const choices=recipe.slots.map(slot=>slot.filter(o=>{const ing=CHEF_INGREDIENTS[o[0]];return ing&&(o[1]===0||(!ing[2].some(x=>excluded.includes(x))&&!terms.some(t=>foodTermMatch(t,ing[1]))));}));
  return choices.every(s=>s.length)?choices:null;
 }
 function chefCompute(recipe,chosen,parts,catalog){

@@ -3,9 +3,33 @@ const FOOD_ALLERGENS={gluten:'Céréales contenant du gluten',crustaceans:'Crust
 const FOOD_TAGS={'Cookies express':['gluten','milk','egg','soy'],'Layer Cake':['gluten','egg','milk'],'Nuage Framboise':['milk'],'Brownie Avocat':['gluten','egg','milk','soy'],'Compote pomme-poire':[]};
 let foodExclusions=[],foodTerms=[];
 const foodNormalize=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/œ/g,'oe').trim();
+// Advisory lexical screening in French and English. Not an exhaustive allergen taxonomy.
+const FOOD_WORDS={
+ gluten:/\b(gluten|ble|wheat|seigle|rye|orge|barley|avoine|oats?|epeautre|spelt|kamut|khorasan|triticale)\b/,
+ crustaceans:/\b(crustaces?|crustaceans?|crevettes?|shrimp|prawns?|crabes?|crabs?|homards?|lobsters?|langoustines?)\b/,
+ egg:/\b(oeufs?|eggs?|ovalbumine|ovalbumin|ovomucoide)\b/,
+ fish:/\b(poissons?|fish|saumon|salmon|thon|tuna|anchois|anchovies|cabillaud|cod|sardines?|merlu)\b/,
+ peanut:/\b(arachides?|cacahuetes?|peanuts?|groundnuts?)\b/,
+ soy:/\b(soja|soya|soy|soybeans?|tofu|tempeh|edamame)\b/,
+ milk:/\b(lait|milk|beurre|butter|lactose|caseine|casein|caseinates?|lactoserum|whey|fromages?|cheese|yaourts?|yogurts?|mascarpone)\b/,
+ nuts:/\b(amandes?|almonds?|noisettes?|hazelnuts?|noix|walnuts?|cashews?|pistaches?|pistachios?|pecan|macadamia)\b/,
+ celery:/\b(celeri|celery|celeriac)\b/,
+ mustard:/\b(moutarde|mustard)\b/,
+ sesame:/\b(sesame|tahini|tahin)\b/,
+ sulfites:/\b(sulphites?|sulfites?|dioxyde de soufre|sulfur dioxide|sulphur dioxide|e22[0-8])\b/,
+ lupin:/\b(lupins?|lupine)\b/,
+ molluscs:/\b(mollusques?|molluscs?|mollusks?|moules?|mussels?|huitres?|oysters?|calamars?|squid|poulpe|octopus|palourdes?|clams?)\b/
+};
+const FOOD_EQUIVALENTS=[['arachide','arachides','cacahuete','cacahuetes','peanut','peanuts'],['noisette','noisettes','hazelnut','hazelnuts'],['amande','amandes','almond','almonds'],['oeuf','oeufs','egg','eggs'],['ble','wheat'],['banane','bananes','banana','bananas'],['pomme','pommes','apple','apples'],['poire','poires','pear','pears'],['framboise','framboises','raspberry','raspberries'],['fraise','fraises','strawberry','strawberries'],['coco','coconut','noix de coco'],['mais','corn','maize'],['riz','rice'],['beurre','butter'],['lait','milk'],['sucre','sugar'],['cannelle','cinnamon'],['citron','lemon'],['soja','soy','soya']];
+function foodTermMatch(term,text){
+ const n=foodNormalize(term),hay=foodNormalize(text);if(!n)return false;
+ const equivalents=FOOD_EQUIVALENTS.find(group=>group.includes(n))||[n];
+ return equivalents.some(v=>hay.includes(v));
+}
+function foodWordMatch(id,text){return Object.hasOwn(FOOD_WORDS,id)&&FOOD_WORDS[id].test(foodNormalize(text));}
 function foodAllows(r,excluded=foodExclusions,terms=foodTerms){
  if(!Object.hasOwn(FOOD_TAGS,r.titre)||excluded.some(x=>!Object.hasOwn(FOOD_ALLERGENS,x)||FOOD_TAGS[r.titre].includes(x)))return false;
- return !terms.some(t=>foodNormalize(t)&&foodNormalize(r.titre+' '+r.details).includes(foodNormalize(t)));
+ return !terms.some(t=>foodTermMatch(t,r.titre+' '+r.details));
 }
 function foodCarbs(rows,parts){
  if(!Array.isArray(rows)||!rows.length||rows.length>50||!Number.isSafeInteger(parts)||parts<1)return null;
