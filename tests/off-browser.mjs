@@ -87,13 +87,19 @@ try{
  await page.locator('[data-mode=ia]').click();await page.locator('#adaptiveSearch').fill('');await page.locator('#adaptiveCategory').selectOption('Salé');await page.locator('#adaptiveSuggest').click();
  await page.locator('[data-recipe=veloute-carrot]').waitFor();assert.equal(await page.locator('#adaptiveCards > article').count(),12);
  await page.locator('#adaptiveMore').click();await page.waitForFunction(()=>document.querySelectorAll('#adaptiveCards > article').length===24);
- assert.match(await page.locator('#adaptiveStatus').innerText(),/24 sur 31/);
+ assert.match(await page.locator('#adaptiveStatus').innerText(),/24 sur 43/);
  await page.locator('[data-mode=rec]').click();await page.locator('#recipeSearch').fill('velouté brocoli');await page.locator('#recipeCategory').selectOption('Salé');assert.equal(await page.locator('.rec-card:visible').count(),1);
  await page.locator('[data-adaptive=veloute-broccoli] button').last().click();await page.locator('[data-recipe=veloute-broccoli]').waitFor();assert.match(await page.locator('[data-recipe=veloute-broccoli] .chef-output').innerText(),/Glucides estimés/);
  console.log('CATALOG_100_BROWSER_OK');
+
  assert.equal(await page.locator('.tab-bar .tab-icon svg').count(),8);
  const savory=page.locator('[data-recipe=veloute-broccoli] .recipe-art svg');await savory.waitFor();assert.equal(await savory.locator('circle').count(),3);
  await page.locator('[data-mode=home]').click();assert.equal(await page.locator('.studio-tile-icon svg').count(),7);console.log('SVG_DOM_BROWSER_OK');
+ await page.locator('[data-mode=ia]').click();await page.locator('#adaptiveSearch').fill('');await page.locator('#adaptiveCategory').selectOption('ig');await page.locator('#adaptiveSuggest').click();
+ await page.locator('[data-recipe=lentil-salad]').waitFor();assert.equal(await page.locator('#adaptiveCards > article').count(),9);assert.match(await page.locator('[data-recipe=lentil-salad]').innerText(),/IG de la recette non mesuré/);
+ await page.locator('[data-mode=rec]').click();await page.locator('#recipeSearch').fill('');await page.locator('#recipeCategory').selectOption('ig');assert.equal(await page.locator('.rec-card:visible').count(),9);
+ await page.locator('[data-mode=library]').click();assert.equal(await page.locator('#bookList article').count(),9);await page.locator('#bookSearch').fill('Gouffé');assert.equal(await page.locator('#bookList article').count(),1);
+ console.log('LOW_GI_AND_BOOKS_OK');
  await page.locator('[data-mode=calc]').click();
  await page.locator('#giValue').fill('50');await page.locator('#giCarbs').fill('30');await page.locator('#giSource').fill('Fixture de test');await page.locator('#giCalculate').click();
  assert.match(await page.locator('#giResult').innerText(),/non renseignés/);

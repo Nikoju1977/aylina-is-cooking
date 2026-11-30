@@ -4,66 +4,55 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://world.openfoodfacts.org; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Aylina is Cooking — carnet de recettes interactif">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Aylina Cookies">
-    <meta name="theme-color" content="#f5f2e9">
-    <title>Aylina Is Cooking — cuisine & nutrition</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Aylina Cookies">
+<meta name="theme-color" content="#f5f2e9">
+<title>Aylina Is Cooking — cuisine & nutrition</title>
     
-    
-    
-    <link rel="stylesheet" href="styles/base.css">
-    <link rel="stylesheet" href="styles/components.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
 <link rel="stylesheet" href="styles/food.css">
-
 <link rel="manifest" href="manifest.json">
 </head>
 <body>
-
-    <div class="screen active" id="screen-calc">
-        <div class="hero"><span class="hero-emoji">🧮</span><h1>Calculateur</h1><p>Glucides par portion</p></div>
-        <div style="padding:0 20px;max-width:500px;margin:0 auto">
-            <div class="card">
-                <div class="ig"><label for="totalG">🍰 Glucides totaux du gâteau (g)</label><input type="number" id="totalG" min="0" step="any" placeholder="ex : 120" inputmode="decimal"></div>
-                <div class="ig"><label for="nbParts">✂️ Nombre de parts</label><input type="number" id="nbParts" min="1" step="1" placeholder="ex : 8" inputmode="decimal"></div>
-                
-                <button class="btn-p" id="calcButton" type="button">Calculer ma part 🧮</button>
-                <p id="calcNotice" role="status" aria-live="polite">Calcul alimentaire uniquement. Vérifiez les quantités et allergènes.</p><div class="result-box" id="calcResult" aria-live="polite">
-                    <div class="stat"><span style="color:var(--muted)">Glucides/part</span><span class="stat-val" id="resG">—</span></div>
-                    
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="screen" id="screen-ia" style="overflow-y:auto">
-        <div class="hero"><span class="hero-emoji">🧑‍🍳</span><h1>Chef créatif</h1><p>Idées culinaires locales</p></div>
-        <div style="padding:0 20px;max-width:600px;margin:0 auto">
-            <div class="card"><p>Chef local : sélection parmi les recettes intégrées, sans IA distante, microphone ni transfert de données.</p><div class="ig"><label for="chefCategory">Envie de…</label><select id="chefCategory" style="font:inherit;padding:12px;border-radius:10px;background:var(--bg2);color:var(--text);border:1px solid var(--border-c)"><option value="">Surprise</option><option>Goûter</option><option>Fête</option><option>Fruit</option><option>Chocolat</option></select></div><button class="btn-p" type="button" id="chefButton">Trouver un dessert</button><p id="chefSuggestion" role="status" style="white-space:pre-wrap;margin:12px 0"></p><p>Recettes indicatives non testées en cuisine ; vérifier ingrédients, cuisson et allergènes.</p>
-            <button class="btn-p" id="clearOldProfile" type="button">Effacer l’ancien profil et sa clé enregistrée</button><p id="privacyNotice" role="status" aria-live="polite"></p></div>
-        </div>
-    </div>
-
-    <div class="screen" id="screen-rec">
-        <div class="hero"><span class="hero-emoji">🍓</span><h1>La Vitrine</h1></div>
-        <p id="recipeStorageNotice" role="status" style="padding:0 20px"></p><div style="padding:0 20px;max-width:600px;margin:0 auto" id="recGrid" class="rec-grid"></div>
-    </div>
-
-    <div class="screen" id="screen-fav">
-        <div class="hero"><span class="hero-emoji">❤️</span><h1>Favoris locaux</h1><p>Anciennes recettes conservées comme texte non vérifié.</p></div>
-        <p id="favStorageNotice" role="status" style="padding:0 20px"></p><div style="padding:0 20px;max-width:600px;margin:0 auto" id="favList"></div>
-    </div>
-
-    <nav class="tab-bar">
-        <button class="tab-item active" type="button"><span class="tab-icon">🧮</span><span class="tab-label">Calcul</span></button>
-        <button class="tab-item tab-ia" type="button"><span class="tab-icon">✨</span><span class="tab-label">Chef</span></button>
-        <button class="tab-item" type="button"><span class="tab-icon">🍓</span><span class="tab-label">Vitrine</span></button>
-        <button class="tab-item" type="button"><span class="tab-icon">❤️</span><span class="tab-label" id="favBadge">Favoris</span></button>
-    </nav>
-
-    <script src="js/storage.js"></script>
+<div class="screen active" id="screen-calc">
+<div class="hero"><span class="hero-emoji">🧮</span><h1>Calculateur</h1><p>Glucides par portion</p></div>
+<div style="padding:0 20px;max-width:500px;margin:0 auto">
+<div class="card">
+<div class="ig"><label for="totalG">🍰 Glucides totaux du gâteau (g)</label><input type="number" id="totalG" min="0" step="any" placeholder="ex : 120" inputmode="decimal"></div>
+<div class="ig"><label for="nbParts">✂️ Nombre de parts</label><input type="number" id="nbParts" min="1" step="1" placeholder="ex : 8" inputmode="decimal"></div>
+<button class="btn-p" id="calcButton" type="button">Calculer ma part 🧮</button>
+<p id="calcNotice" role="status" aria-live="polite">Calcul alimentaire uniquement. Vérifiez les quantités et allergènes.</p><div class="result-box" id="calcResult" aria-live="polite">
+<div class="stat"><span style="color:var(--muted)">Glucides/part</span><span class="stat-val" id="resG">—</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="screen" id="screen-ia" style="overflow-y:auto">
+<div class="hero"><span class="hero-emoji">🧑‍🍳</span><h1>Chef créatif</h1><p>Idées culinaires locales</p></div>
+<div style="padding:0 20px;max-width:600px;margin:0 auto">
+<div class="card"><p>Chef local : sélection parmi les recettes intégrées, sans IA distante, microphone ni transfert de données.</p><div class="ig"><label for="chefCategory">Envie de…</label><select id="chefCategory" style="font:inherit;padding:12px;border-radius:10px;background:var(--bg2);color:var(--text);border:1px solid var(--border-c)"><option value="">Surprise</option><option>Goûter</option><option>Fête</option><option>Fruit</option><option>Chocolat</option></select></div><button class="btn-p" type="button" id="chefButton">Trouver un dessert</button><p id="chefSuggestion" role="status" style="white-space:pre-wrap;margin:12px 0"></p><p>Recettes indicatives non testées en cuisine ; vérifier ingrédients, cuisson et allergènes.</p>
+<button class="btn-p" id="clearOldProfile" type="button">Effacer l’ancien profil et sa clé enregistrée</button><p id="privacyNotice" role="status" aria-live="polite"></p></div>
+</div>
+</div>
+<div class="screen" id="screen-rec">
+<div class="hero"><span class="hero-emoji">🍓</span><h1>La Vitrine</h1></div>
+<p id="recipeStorageNotice" role="status" style="padding:0 20px"></p><div style="padding:0 20px;max-width:600px;margin:0 auto" id="recGrid" class="rec-grid"></div>
+</div>
+<div class="screen" id="screen-fav">
+<div class="hero"><span class="hero-emoji">❤️</span><h1>Favoris locaux</h1><p>Anciennes recettes conservées comme texte non vérifié.</p></div>
+<p id="favStorageNotice" role="status" style="padding:0 20px"></p><div style="padding:0 20px;max-width:600px;margin:0 auto" id="favList"></div>
+</div>
+<nav class="tab-bar">
+<button class="tab-item active" type="button"><span class="tab-icon">🧮</span><span class="tab-label">Calcul</span></button>
+<button class="tab-item tab-ia" type="button"><span class="tab-icon">✨</span><span class="tab-label">Chef</span></button>
+<button class="tab-item" type="button"><span class="tab-icon">🍓</span><span class="tab-label">Vitrine</span></button>
+<button class="tab-item" type="button"><span class="tab-icon">❤️</span><span class="tab-label" id="favBadge">Favoris</span></button>
+</nav>
+<script src="js/storage.js"></script>
 <script src="js/food.js"></script>
 <script src="js/nutrition.js"></script>
 <script src="js/ciqual.js"></script>
@@ -71,6 +60,7 @@
 <script src="js/food-init.js"></script>
 <script src="js/chef-recipes.js"></script>
 <script src="js/chef-catalog.js"></script>
+<script src="js/chef-meals.js"></script>
 <script src="js/chef-ui.js"></script>
 <script src="js/culinary-library.js"></script>
 <script src="js/off-data.js"></script>
@@ -78,24 +68,24 @@
 <!-- STUDIO NIKO — MODE D'EMPLOI INTÉGRÉ. Conserver ce bloc lors d'une mise à jour. -->
 <link rel="stylesheet" id="studio-niko-guide-style" href="styles/guide.css">
 <details id="studio-niko-embedded-guide" role="region" aria-label="Mode d'emploi de aylina-is-cooking">
-  <summary aria-label="Mode d’emploi" title="Ouvrir le mode d’emploi"><span class="sn-guide-question" aria-hidden="true">?</span><span class="sn-guide-label">Mode d’emploi</span></summary>
-  <section class="sn-guide-sheet" aria-labelledby="studio-niko-guide-title">
+<summary aria-label="Mode d’emploi" title="Ouvrir le mode d’emploi"><span class="sn-guide-question" aria-hidden="true">?</span><span class="sn-guide-label">Mode d’emploi</span></summary>
+<section class="sn-guide-sheet" aria-labelledby="studio-niko-guide-title">
 <div class="sn-guide-actions"><button class="sn-guide-dock" type="button" aria-label="Déplacer le bouton d'aide de l'autre côté">Changer de côté</button><button class="sn-guide-close" type="button">Fermer ×</button></div>
-    <span class="sn-guide-caption">STUDIO NIKO / GUIDE INTÉGRÉ</span>
-    <h2 id="studio-niko-guide-title">aylina-is-cooking</h2>
-    <p>Calcul alimentaire par portion ; chef local et recettes intégrées. IA distante suspendue.</p>
-    <h3>Premiers pas</h3>
-    <ol><li>Renseignez les glucides totaux et le nombre entier de portions.</li><li>Vérifiez les valeurs avant le calcul.</li><li>Consultez les idées culinaires et favoris locaux.</li></ol>
-    <h3>Avant de commencer</h3>
-    <p>Carnet culinaire non médical ; aucune donnée sensible nécessaire.</p>
-    <div class="sn-guide-warning" role="note">Aucun calcul de traitement. Vérifiez les ingrédients, quantités et allergènes.</div>
-    <h3>En cas de problème</h3>
-    <p>En cas de page vide ou d&#39;erreur : rechargez une fois, vérifiez la connexion et les permissions ; sur une PWA déjà installée, fermez-la puis rouvrez-la pour actualiser son cache. Consultez le dépôt GitHub si le problème persiste.</p>
-    <div class="sn-guide-links">
-      <a href="https://github.com/Nikoju1977/aylina-is-cooking" target="_blank" rel="noopener noreferrer">Documentation et code ↗</a>
-      <a href="https://studio-niko-hub.vercel.app/#catalogue" target="_blank" rel="noopener noreferrer">Studio Niko Hub ↗</a>
-    </div>
-  </section>
+<span class="sn-guide-caption">STUDIO NIKO / GUIDE INTÉGRÉ</span>
+<h2 id="studio-niko-guide-title">aylina-is-cooking</h2>
+<p>Calcul alimentaire par portion ; chef local et recettes intégrées. IA distante suspendue.</p>
+<h3>Premiers pas</h3>
+<ol><li>Renseignez les glucides totaux et le nombre entier de portions.</li><li>Vérifiez les valeurs avant le calcul.</li><li>Consultez les idées culinaires et favoris locaux.</li></ol>
+<h3>Avant de commencer</h3>
+<p>Carnet culinaire non médical ; aucune donnée sensible nécessaire.</p>
+<div class="sn-guide-warning" role="note">Aucun calcul de traitement. Vérifiez les ingrédients, quantités et allergènes.</div>
+<h3>En cas de problème</h3>
+<p>En cas de page vide ou d&#39;erreur : rechargez une fois, vérifiez la connexion et les permissions ; sur une PWA déjà installée, fermez-la puis rouvrez-la pour actualiser son cache. Consultez le dépôt GitHub si le problème persiste.</p>
+<div class="sn-guide-links">
+<a href="https://github.com/Nikoju1977/aylina-is-cooking" target="_blank" rel="noopener noreferrer">Documentation et code ↗</a>
+<a href="https://studio-niko-hub.vercel.app/#catalogue" target="_blank" rel="noopener noreferrer">Studio Niko Hub ↗</a>
+</div>
+</section>
 </details>
 <script src="js/guide.js"></script>
 <link rel="stylesheet" href="styles/studio.css">
