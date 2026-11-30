@@ -79,3 +79,7 @@ Pudding de riz au coco dans le carnet et le chef, synonymes de recherche, état 
 ### Catalogue partagé
 
 13 familles adaptatives dont six nouvelles propositions originales : verrines mangue, ananas rôti, coulis de myrtilles, galettes carotte, fondant patate douce cacao, pancakes riz-banane. Le carnet affiche les propositions du chef sans dupliquer leurs listes d'ingrédients. Recherche, favoris, portions et exclusions conservés. Références Ciqual vérifiées, recettes non testées en cuisine ; pas de garantie allergénique ni d'IG mesuré.
+
+### 100 propositions culinaires
+
+13 familles initiales et 87 nouvelles formulations originales (56 fruitées, 31 salées) issues de techniques culinaires répétées avec différents ingrédients. Ce ne sont pas 100 techniques différentes ni des recettes testées en cuisine. Données Ciqual identifiées et calculées par portion ; aucun IG inventé. Affichage du chef par lots de 12 pour limiter la charge mobile. Les exclusions restent actives. Aucun modèle IA distant ajouté.
