@@ -31,6 +31,26 @@ try{
  await page.locator('#offCode').fill('3274080005003');assert.equal(await page.locator('#offDetails').isVisible(),false);
  await page.evaluate(()=>Object.defineProperty(globalThis,'BarcodeDetector',{value:undefined,configurable:true}));
  await page.locator('#offCamera').click();assert.match(await page.locator('#offStatus').innerText(),/manuellement/);
- assert.equal(requests,1);assert.deepEqual(errors,[]);
+ assert.equal(requests,1);
+ await page.locator('.tab-ia').click();
+ await page.locator('#foodProfile input[value=gluten]').check();
+ await page.locator('#adaptiveCategory').selectOption('Fête');
+ await page.locator('#adaptiveParts').fill('8');
+ await page.locator('#adaptivePantry').fill('Pomme épluchée');
+ await page.locator('#adaptiveSuggest').click();
+ const cake=page.locator('[data-recipe=gateau]');await cake.waitFor({state:'visible'});
+ assert.match(await cake.locator('.chef-output').innerText(),/Farine de riz/);
+ assert.match(await cake.locator('.chef-output').innerText(),/Huile de colza/);
+ assert.match(await cake.locator('.chef-output').innerText(),/Glucides estimés/);
+ assert.match(await cake.locator('.chef-output summary').innerText(),/4 ingrédients/);
+ const initial=await cake.locator('.chef-output').innerText();
+ await cake.locator('select').last().selectOption('2');
+ assert.notEqual(await cake.locator('.chef-output').innerText(),initial);
+ await page.locator('#foodProfile input[value=egg]').check();
+ assert.equal(await cake.count(),0);
+ await page.locator('#adaptiveSuggest').click();
+ await page.waitForFunction(()=>document.getElementById('adaptiveStatus').textContent.includes('Aucune proposition'));
+ assert.equal(await cake.count(),0);
+ assert.deepEqual(errors,[]);console.log('ADAPTIVE_CHEF_BROWSER_OK: exclusions, substitutions, shopping list, recalculation and invalidation');
  console.log('OFF_BROWSER_FIXTURE_OK: mobile viewport, exclusions, checksum, lookup, unit confirmation, stale state, camera fallback');
 }finally{await browser.close();}
