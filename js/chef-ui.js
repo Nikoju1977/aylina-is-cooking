@@ -3,9 +3,9 @@ function initAdaptiveChef(){
  const $=id=>document.getElementById(id),list=$('adaptiveCards'),status=$('adaptiveStatus');
  const make=(tag,txt)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e;};
  const fmt=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:2});let catalog=null,seq=0;
- function clear(){seq++;list.replaceChildren();status.textContent='Paramètres modifiés : relancez les propositions.';}
+ function clear(){culinaryAi.stop();seq++;list.replaceChildren();status.textContent='Paramètres modifiés : relancez les propositions.';}
  async function generate(){
-  const id=++seq;list.replaceChildren();const parts=$('adaptiveParts').valueAsNumber,category=$('adaptiveCategory').value;
+  culinaryAi.stop();const id=++seq;list.replaceChildren();const parts=$('adaptiveParts').valueAsNumber,category=$('adaptiveCategory').value;
   if(!Number.isSafeInteger(parts)||parts<1||parts>48){status.textContent='Choisissez de 1 à 48 portions entières.';return;}
   status.textContent='Chargement Ciqual…';
   try{
@@ -30,7 +30,17 @@ function initAdaptiveChef(){
     const prompt=make('textarea');prompt.readOnly=true;prompt.rows=5;prompt.value='Choisir une option par liste pour une variante créative. Répondre uniquement en JSON {"recipe":"'+recipe.id+'","options":[indices à partir de zéro]}. Options autorisées : '+JSON.stringify(choices.map(s=>s.map(o=>CHEF_INGREDIENTS[o[0]][1]+' '+o[1]+' g')));
     const input=make('textarea');input.rows=2;input.setAttribute('aria-label','Réponse JSON du modèle');const apply=make('button','Appliquer la réponse JSON');apply.type='button';const notice=make('p');notice.setAttribute('role','status');
     apply.onclick=()=>{const v=chefModelChoice(input.value,recipe,choices);if(!v){notice.textContent='Réponse refusée : seuls les choix autorisés sont acceptés.';return;}selected=v;for(const [i,s] of selects)s.value=String(choices[i].indexOf(v[i]));calculate();notice.textContent='Variante contrôlée appliquée.';};
-    expert.append(make('p','Copiez ce prompt dans un modèle local Ollama. Collez uniquement sa réponse JSON. Aucune connexion au modèle depuis Aylina.'),prompt,input,apply,notice);
+    const ai=make('button','Proposer avec l’IA locale gratuite');ai.type='button';ai.className='culinary-ai-start';ai.disabled=culinaryVariants(choices).length<2;
+    const stop=make('button','Arrêter l’IA');stop.type='button';stop.disabled=true;
+    const aiStatus=make('p');aiStatus.className='culinary-ai-status';aiStatus.setAttribute('role','status');
+    ai.onclick=async()=>{ai.disabled=true;stop.disabled=false;aiStatus.textContent='Préparation du modèle…';try{
+     const raw=await culinaryAi.select(recipe,choices,msg=>{aiStatus.textContent=msg;});
+     if(id!==seq||!card.isConnected)return;
+     const v=chefModelChoice(raw,recipe,choices);if(!v)throw Error('Variante refusée.');
+     selected=v;for(const [i,s] of selects)s.value=String(choices[i].indexOf(v[i]));calculate();aiStatus.textContent='Variante proposée par le modèle local, puis recalculée par Aylina. Vérifiez les ingrédients.';
+    }catch(e){if(id===seq&&card.isConnected)aiStatus.textContent=e.message;}finally{ai.disabled=culinaryVariants(choices).length<2;stop.disabled=true;}};
+    stop.onclick=()=>culinaryAi.stop();
+    expert.append(make('p','SmolLM2 135M : modèle généraliste local facultatif, sans clé ni abonnement. Poids 182 Mo ; téléchargement initial et mémoire nécessaires. Il choisit exclusivement parmi les variantes permises, sans produire de données nutritionnelles.'),ai,stop,aiStatus,make('p','Alternative : copier le prompt dans Ollama puis coller sa réponse JSON.'),prompt,input,apply,notice);
     card.append(out,expert);calculate();list.append(card);count++;
    }
    status.textContent=count?count+' propositions après filtrage indicatif — ANSES Ciqual 2025.':'Aucune proposition retenue. Ne levez pas les exclusions.';
