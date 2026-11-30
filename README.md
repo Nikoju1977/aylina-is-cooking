@@ -83,3 +83,7 @@ Pudding de riz au coco dans le carnet et le chef, synonymes de recherche, état 
 ### 100 propositions culinaires
 
 13 familles initiales et 87 nouvelles formulations originales (56 fruitées, 31 salées) issues de techniques culinaires répétées avec différents ingrédients. Ce ne sont pas 100 techniques différentes ni des recettes testées en cuisine. Données Ciqual identifiées et calculées par portion ; aucun IG inventé. Affichage du chef par lots de 12 pour limiter la charge mobile. Les exclusions restent actives. Aucun modèle IA distant ajouté.
+
+### Sécurité SVG
+
+Illustrations et icônes construites via API DOM, sans insertion HTML dans discovery.js et studio-ui.js. Audit statique sans constat exigé pour ces deux fichiers et le manifeste hors ligne. Cela ne constitue pas un audit exhaustif du dépôt.
