@@ -1,5 +1,5 @@
 function initAdaptiveChef(){
- markup('screen-ia',`<section class="food-panel" id="adaptiveChef"><h2>Chef Aylina — laboratoire culinaire</h2><p>Propositions originales, filtrées selon les exclusions de session ci-dessus. Vérifier ingrédients, traces et contamination croisée. Recettes non testées en cuisine ; pas de garantie allergénique.</p><label for="adaptiveCategory">Type de dessert</label><select id="adaptiveCategory"><option value="">Tous</option><option>Fruit</option><option>Goûter</option><option>Chocolat</option><option>Fête</option></select><label for="adaptiveParts">Portions égales</label><input id="adaptiveParts" type="number" min="1" max="48" step="1" value="4"><label for="adaptivePantry">Ingrédients disponibles (noms séparés par des virgules, facultatif)</label><input id="adaptivePantry" type="text" placeholder="Pomme épluchée, Farine de riz"><button id="adaptiveSuggest" type="button">Proposer des recettes</button><p id="adaptiveStatus" role="status"></p><div id="adaptiveCards"></div></section>`);
+ markup('screen-ia',`<section class="food-panel" id="adaptiveChef"><h2>Chef Aylina — laboratoire culinaire</h2><p>Propositions originales, filtrées selon les exclusions de session ci-dessus. Vérifier ingrédients, traces et contamination croisée. Recettes non testées en cuisine ; pas de garantie allergénique.</p><label for="adaptiveCategory">Type de dessert</label><select id="adaptiveCategory"><option value="">Tous</option><option>Fruit</option><option>Goûter</option><option>Chocolat</option><option>Fête</option></select><label for="adaptiveSearch">Nom ou idée de recette (facultatif)</label><input id="adaptiveSearch" type="search" placeholder="Ex. pudding"><label for="adaptiveParts">Portions égales</label><input id="adaptiveParts" type="number" min="1" max="48" step="1" value="4"><label for="adaptivePantry">Ingrédients disponibles (noms séparés par des virgules, facultatif)</label><input id="adaptivePantry" type="text" placeholder="Pomme épluchée, Farine de riz"><button id="adaptiveSuggest" type="button">Proposer des recettes</button><p id="adaptiveStatus" role="status"></p><div id="adaptiveCards"></div></section>`);
  const $=id=>document.getElementById(id),list=$('adaptiveCards'),status=$('adaptiveStatus');
  const make=(tag,txt)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e;};
  const fmt=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:2});let catalog=null,extra=null,seq=0;
@@ -13,7 +13,7 @@ function initAdaptiveChef(){
    if(id!==seq)return;let count=0;
    const pantry=$('adaptivePantry').value.split(/[,;\n]/).map(s=>s.trim()).filter(Boolean);
    for(const recipe of CHEF_RECIPES){
-    if(category&&recipe.cat!==category)continue;const choices=chefChoices(recipe,foodExclusions,foodTerms);if(!choices)continue;
+    if((category&&recipe.cat!==category)||!recipeSearchMatches(recipe.title,$('adaptiveSearch').value))continue;const choices=chefChoices(recipe,foodExclusions,foodTerms);if(!choices)continue;
     const card=make('article');card.className='food-row';card.dataset.recipe=recipe.id;card.append(make('h3',recipe.title));
     let selected=choices.map(slot=>slot[0]);const out=make('div');out.className='chef-output';const selects=[];
     function calculate(){
@@ -37,6 +37,6 @@ function initAdaptiveChef(){
    status.textContent=count?count+' propositions après filtrage indicatif — ANSES Ciqual 2025.':'Aucune proposition retenue. Ne levez pas les exclusions.';
   }catch(e){if(id===seq)status.textContent='Catalogue indisponible : aucune estimation proposée.';}
  }
- $('adaptiveSuggest').onclick=generate;$('adaptiveParts').addEventListener('input',clear);$('adaptivePantry').addEventListener('input',clear);$('adaptiveCategory').addEventListener('change',clear);document.addEventListener('aylina:food-profile',clear);
+ $('adaptiveSuggest').onclick=generate;$('adaptiveParts').addEventListener('input',clear);$('adaptiveSearch').addEventListener('input',clear);$('adaptivePantry').addEventListener('input',clear);$('adaptiveCategory').addEventListener('change',clear);document.addEventListener('aylina:food-profile',clear);
 }
 initAdaptiveChef();

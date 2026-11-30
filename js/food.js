@@ -1,6 +1,6 @@
 // Aylina: session-only exclusions and food arithmetic, not treatment.
 const FOOD_ALLERGENS={gluten:'Céréales contenant du gluten',crustaceans:'Crustacés',egg:'Œufs',fish:'Poissons',peanut:'Arachides',soy:'Soja',milk:'Lait (dont lactose)',nuts:'Fruits à coque',celery:'Céleri',mustard:'Moutarde',sesame:'Sésame',sulfites:'Sulfites / dioxyde de soufre',lupin:'Lupin',molluscs:'Mollusques'};
-const FOOD_TAGS={'Cookies express':['gluten','milk','egg','soy'],'Layer Cake':['gluten','egg','milk'],'Nuage Framboise':['milk'],'Brownie Avocat':['gluten','egg','milk','soy'],'Compote pomme-poire':[]};
+const FOOD_TAGS={'Cookies express':['gluten','milk','egg','soy'],'Layer Cake':['gluten','egg','milk'],'Nuage Framboise':['milk'],'Brownie Avocat':['gluten','egg','milk','soy'],'Compote pomme-poire':[],'Pudding de riz au coco':[]};
 let foodExclusions=[],foodTerms=[];
 const foodNormalize=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/œ/g,'oe').trim();
 // Advisory lexical screening in French and English. Not an exhaustive allergen taxonomy.
@@ -27,6 +27,11 @@ function foodTermMatch(term,text){
  return equivalents.some(v=>hay.includes(v));
 }
 function foodWordMatch(id,text){return Object.hasOwn(FOOD_WORDS,id)&&FOOD_WORDS[id].test(foodNormalize(text));}
+function recipeSearchMatches(title,query){
+ const hay=foodNormalize(title),tokens=foodNormalize(query).split(/\s+/).filter(Boolean);
+ const aliases=hay.includes('pudding')?' creme de riz rice pudding dessert riz coco coconut':'';
+ return tokens.every(t=>(hay+aliases).includes(t));
+}
 function foodAllows(r,excluded=foodExclusions,terms=foodTerms){
  if(!Object.hasOwn(FOOD_TAGS,r.titre)||excluded.some(x=>!Object.hasOwn(FOOD_ALLERGENS,x)||FOOD_TAGS[r.titre].includes(x)))return false;
  return !terms.some(t=>foodTermMatch(t,r.titre+' '+r.details));
