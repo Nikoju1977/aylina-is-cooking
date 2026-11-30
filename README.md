@@ -95,3 +95,7 @@ Direction inspirée des scènes vectorielles de Friction (https://friction.graph
 ### Inspiration IG bas et bibliothèque
 
 112 propositions dont 12 nouveaux plats salés et 9 inspirés des légumineuses à IG bas documenté (University of Sydney, https://glycemicindex.com/2022/05/the-pulse-of-the-mediterranean-diet/). Aucun IG mesuré attribué aux recettes, aucune charge glycémique déduite. Les masses cuites sont identifiées. Neuf références de livres historiques en lecture externe gratuite, recherche locale ; aucun texte de livre copié. Préparation numérotée. Recettes originales non testées en cuisine.
+
+### DUT local expérimental
+
+[Installation, licence et limites](docs/DUT.md). Le modèle BLOOM spécialisé est exécuté volontairement par un compagnon local, uniquement à partir de noms d'ingrédients autorisés. Le site public ne lance aucune inférence distante. Retour limité à une recette du catalogue et à ses indices de variantes ; pas de texte généré ni d'IG attribué. Tests contractuels et workflow d'inférence réelle distincts.

@@ -1,0 +1,51 @@
+{
+  "ingredients": [
+    "green lentils",
+    "tomato",
+    "onion",
+    "lemon"
+  ],
+  "candidates": [
+    {
+      "recipe": "lentil-salad",
+      "slots": [
+        [
+          "green lentils"
+        ],
+        [
+          "tomato"
+        ],
+        [
+          "onion"
+        ],
+        [
+          "lemon"
+        ],
+        [
+          "rapeseed oil"
+        ],
+        [
+          "parsley",
+          null
+        ]
+      ]
+    },
+    {
+      "recipe": "chickpea-spread",
+      "slots": [
+        [
+          "chickpeas"
+        ],
+        [
+          "lemon"
+        ],
+        [
+          "rapeseed oil"
+        ],
+        [
+          "water"
+        ]
+      ]
+    }
+  ]
+}
