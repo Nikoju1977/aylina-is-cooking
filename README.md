@@ -31,3 +31,7 @@ Les constats antérieurs sont conservés dans l'historique Git du README. Les li
 ## Données alimentaires
 
 Anses. 2025. Table de composition nutritionnelle des aliments Ciqual 2025. https://doi.org/10.57745/RDMHWY — licence ouverte Etalab 2.0. Projection locale des 3 484 aliments, glucides et sucres pour 100 g. Les traces et valeurs qualifiées ou manquantes restent inconnues, jamais zéro. Le fichier source est contrôlé par son MD5 officiel. Le profil d'exclusions est uniquement en mémoire de session ; il ne certifie pas la sécurité allergénique. Les recettes restent indicatives et non testées. Aucun calcul de dose.
+
+## Produits emballés — Open Food Facts
+
+Source : https://world.openfoodfacts.org/ — base sous ODbL 1.0, https://world.openfoodfacts.org/terms-of-use. Consultation ponctuelle de la fiche par code-barres, distincte du catalogue Ciqual, sans fusion de bases, sans images ni stockage des résultats OFF. Seul le code-barres et les métadonnées réseau ordinaires sont envoyés ; le profil et les quantités restent dans le navigateur. Les informations contributives sont potentiellement incomplètes ou obsolètes. Les alertes ne valent jamais certification d'absence. Le calcul nécessite de confirmer valeurs et unité (100 g ou 100 ml) sur l'emballage. Scan natif BarcodeDetector selon navigateur, saisie manuelle toujours disponible. Aucun calcul de dose.

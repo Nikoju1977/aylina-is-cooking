@@ -6,6 +6,7 @@
             document.querySelectorAll('.tab-item').forEach((btn,i)=>btn.classList.toggle('active',SCREENS[i]===tab));
             if(tab==='rec')renderRec();
             if(tab==='fav')renderFavs();
+            if(typeof document.dispatchEvent==='function')document.dispatchEvent(new CustomEvent('aylina:tab',{detail:tab}));
         }
         function doCalc() {
             const totalField=document.getElementById('totalG'),partsField=document.getElementById('nbParts');
