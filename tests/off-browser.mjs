@@ -100,6 +100,14 @@ try{
  await page.locator('[data-mode=rec]').click();await page.locator('#recipeSearch').fill('');await page.locator('#recipeCategory').selectOption('ig');assert.equal(await page.locator('.rec-card:visible').count(),9);
  await page.locator('[data-mode=library]').click();assert.equal(await page.locator('#bookList article').count(),9);await page.locator('#bookSearch').fill('Gouffé');assert.equal(await page.locator('#bookList article').count(),1);
  console.log('LOW_GI_AND_BOOKS_OK');
+ await page.locator('[data-mode=ia]').click();await page.locator('#dutPanel summary').click();assert.equal(await page.locator('#dutPanel button').filter({hasText:'Exécuter DUT'}).isVisible(),false);
+ await page.locator('#dutPanel input[value="green lentils"]').check();await page.getByRole('button',{name:'Préparer la requête'}).click();const req=JSON.parse(await page.getByLabel('Requête locale DUT').inputValue());assert.equal(req.candidates.length,9);assert.deepEqual(req.ingredients,['green lentils']);
+ const target=req.candidates.find(x=>x.recipe==='lentil-salad');await page.getByLabel('Sélection JSON DUT').fill(JSON.stringify({recipe:'lentil-salad',options:target.slots.map(()=>99)}));assert.equal(await page.getByRole('button',{name:'Ouvrir la recette retenue'}).isDisabled(),true);
+ await page.getByLabel('Sélection JSON DUT').fill(JSON.stringify({recipe:'lentil-salad',options:target.slots.map(()=>0)}));await page.getByRole('button',{name:'Ouvrir la recette retenue'}).click();
+ const modelField=page.locator('[data-recipe=lentil-salad] [aria-label="Réponse JSON du modèle"]');await modelField.waitFor();assert.match(await modelField.inputValue(),/lentil-salad/);
+ await page.locator('[data-recipe=lentil-salad]').getByRole('button',{name:'Appliquer la réponse JSON'}).click();assert.match(await page.locator('[data-recipe=lentil-salad]').innerText(),/Variante contrôlée appliquée/);
+ await page.locator('[data-mode=profile]').click();await page.locator('#foodTerms').fill('lentils');await page.locator('[data-mode=ia]').click();assert.equal(await page.getByLabel('Requête locale DUT').inputValue(),'');assert.equal(await page.getByRole('button',{name:'Ouvrir la recette retenue'}).isDisabled(),true);await page.locator('[data-mode=profile]').click();await page.locator('#foodReset').click();
+ console.log('DUT_UI_CONTRACT_OK: no public endpoint, bounded candidates, malicious indices rejected, profile invalidation');
  await page.locator('[data-mode=calc]').click();
  await page.locator('#giValue').fill('50');await page.locator('#giCarbs').fill('30');await page.locator('#giSource').fill('Fixture de test');await page.locator('#giCalculate').click();
  assert.match(await page.locator('#giResult').innerText(),/non renseignés/);

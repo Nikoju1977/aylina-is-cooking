@@ -72,6 +72,8 @@ jobs:
           PY
       - name: Verify modular source and portion arithmetic
         run: node --test tests/source-layout.test.mjs
+      - name: DUT local contract and loopback security (fixture, not inference)
+        run: python3 tests/dut_contract.py
       - name: Verify offline snapshot version
         run: node scripts/refresh-offline.mjs --check
       - name: Review three-file candidate with pinned Code Mode Pro

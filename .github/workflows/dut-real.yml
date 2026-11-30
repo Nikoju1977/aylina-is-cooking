@@ -1,0 +1,31 @@
+name: DUT real inference
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['scripts/dut_local.py','scripts/download_dut.py','.github/workflows/dut-real.yml','tests/dut-real-request.json']
+permissions:
+  contents: read
+jobs:
+  inference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install pinned local CPU engine
+        run: CMAKE_BUILD_PARALLEL_LEVEL=2 python3 -m pip install llama-cpp-python==0.3.16
+      - name: Download exact GGUF and verify upstream hash
+        run: python3 scripts/download_dut.py "$RUNNER_TEMP/dut"
+      - name: Actual model inference and allowed selection
+        run: |
+          python3 scripts/dut_local.py --model "$RUNNER_TEMP/dut/dut-recipe-generator-Q4_K_M.gguf" --sha256 "$(cat "$RUNNER_TEMP/dut/dut-sha256.txt")" --request tests/dut-real-request.json > "$RUNNER_TEMP/dut-selection.json"
+          python3 - "$RUNNER_TEMP/dut-selection.json" <<'PY'
+          import json,sys
+          from pathlib import Path
+          req=json.loads(Path('tests/dut-real-request.json').read_text())
+          answer=json.loads(Path(sys.argv[1]).read_text())
+          c=next(x for x in req['candidates'] if x['recipe']==answer['recipe'])
+          assert set(answer)=={'recipe','options'}
+          assert len(answer['options'])==len(c['slots'])
+          assert all(type(i) is int and 0<=i<len(s) for i,s in zip(answer['options'],c['slots']))
+          print('DUT_REAL_SELECTION_OK',answer)
+          PY
