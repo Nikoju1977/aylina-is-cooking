@@ -2,6 +2,13 @@
 
 **Local portion arithmetic · Recipe ideas · Local favorites**
 
+## Maintenance — 2 décembre 2026
+
+- [CI HTML réussie](https://github.com/Nikoju1977/aylina-is-cooking/actions/runs/46539964042) et [publication Pages réussie](https://github.com/Nikoju1977/aylina-is-cooking/actions/runs/46539962152) au commit `1588912`.
+- Ces contrôles ne valident pas médicalement les recettes, allergènes, indices glycémiques ou valeurs nutritionnelles. Ne pas utiliser pour calculer des doses de traitement. Les ingrédients et traces doivent être vérifiés individuellement.
+
+- Maintenance : [AutoCoder Studio Niko](https://github.com/Nikoju1977/AutoCoder-Studio-Niko), audit public et propositions soumises à validation.
+
 ## État actuel — correction P0
 
 Le [commit source](https://github.com/Nikoju1977/aylina-is-cooking/commit/c25e48bdf50a7f6b8eb6e9f7879b363a3d80e3e0) retire les entrées et sorties de calcul d'insuline. Les glucides par portion sont calculés sur des quantités finies non négatives et un nombre entier positif de portions. Les résultats sont invalidés à la modification des entrées. Le chef IA distant et la dictée sont suspendus ; aucun nouvel appel Mistral ni profil d'enfant n'est proposé. Les favoris existants sont affichés comme texte non fiable, non comme HTML ; suppression volontaire de l'ancien profil et de sa clé disponible.
