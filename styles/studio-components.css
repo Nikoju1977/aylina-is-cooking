@@ -13,3 +13,8 @@
 .studio-tile{border-top:2px solid var(--border-c)}.studio-tile-icon{background:linear-gradient(145deg,var(--surface),var(--bg2))}
 @media(hover:hover) and (pointer:fine){.studio-tile:hover,.rec-card:hover{border-color:var(--cyan);box-shadow:0 6px 20px #00000012}.studio-primary:hover{box-shadow:0 4px 18px #00000025}}
 @media(prefers-reduced-motion:reduce){.tab-item,.studio-tile,.studio-primary,.studio-theme,.rec-card button,.food-panel button,.tab-item.active .tab-icon{transition:none!important;animation:none!important;transform:none!important}}
+
+/* Studio Niko Cinematic System v2 — local CSS, no added dependency */
+:root{--sn-bg:#07131c;--sn-panel:#10232e;--sn-line:#345261;--sn-text:#f2f7f7;--sn-muted:#adbec7;--sn-accent:#80e4d9;--sn-gold:#e9bf7b;--sn-radius:16px}
+:root[data-theme=dark]{--bg:var(--sn-bg);--bg2:var(--sn-panel);--card:var(--sn-panel);--text:var(--sn-text);--muted:var(--sn-muted);--cyan:var(--sn-accent);--green:var(--sn-accent);--border-p:var(--sn-line);--border-c:var(--sn-line);--surface:#18343b}.studio-top{box-shadow:0 3px 14px #0000000c}.studio-mark{background:linear-gradient(145deg,#285c48,#1d514f);color:#fffdf8}.studio-theme{border-radius:10px}.studio-hero .studio-kicker::before{background:linear-gradient(90deg,#285c48,var(--sn-gold))}.studio-welcome{border-radius:var(--sn-radius)}:root[data-theme=dark] .studio-welcome{background:linear-gradient(145deg,#153844,var(--sn-panel))}:root[data-theme=dark] .studio-welcome .studio-kicker{color:var(--sn-gold)}
+@media(prefers-reduced-motion:reduce){button:focus-visible{transition:none}}

@@ -25,7 +25,3 @@ html,body{height:100%;height:100dvh;background:var(--bg);color:var(--text);font:
 @media(min-width:850px){.studio-welcome{padding-right:44%;min-height:245px}.motion-scene{position:absolute;right:16px;bottom:16px;width:40%;height:calc(100% - 32px);max-height:none;margin:0}}
 @media(prefers-reduced-motion:reduce){.motion-scene *,.screen.active>.studio-hero{animation:none!important}}
 
-/* Studio Niko Cinematic System v2 — local CSS, no added dependency */
-:root{--sn-bg:#07131c;--sn-panel:#10232e;--sn-line:#345261;--sn-text:#f2f7f7;--sn-muted:#adbec7;--sn-accent:#80e4d9;--sn-gold:#e9bf7b;--sn-radius:16px}
-:root[data-theme=dark]{--bg:var(--sn-bg);--bg2:var(--sn-panel);--card:var(--sn-panel);--text:var(--sn-text);--muted:var(--sn-muted);--cyan:var(--sn-accent);--green:var(--sn-accent);--border-p:var(--sn-line);--border-c:var(--sn-line);--surface:#18343b}.studio-top{box-shadow:0 3px 14px #0000000c}.studio-mark{background:linear-gradient(145deg,#285c48,#1d514f);color:#fffdf8}.studio-theme{border-radius:10px}.studio-hero .studio-kicker::before{background:linear-gradient(90deg,#285c48,var(--sn-gold))}.studio-welcome{border-radius:var(--sn-radius)}:root[data-theme=dark] .studio-welcome{background:linear-gradient(145deg,#153844,var(--sn-panel))}:root[data-theme=dark] .studio-welcome .studio-kicker{color:var(--sn-gold)}
-@media(prefers-reduced-motion:reduce){button:focus-visible{transition:none}}
