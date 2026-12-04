@@ -1,3 +1,4 @@
+#aylinaInstall { margin-inline-start: 8px; }
 #aylinaInstall[hidden] { display: none; }
 #aylinaInstall, #aylinaInstallDialog button {
   min-height: 44px; margin-top: 10px; padding: 8px 16px;

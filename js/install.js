@@ -1,7 +1,14 @@
 (function(){
- const button=document.getElementById('aylinaInstall');
+ const anchor=document.querySelector('#screen-home .studio-primary');
+ if(!anchor)return;
+ const button=document.createElement('button');
+ button.id='aylinaInstall';
+ button.type='button';
+ button.hidden=true;
+ button.textContent='Installer Aylina';
+ button.setAttribute('aria-haspopup','dialog');
+ anchor.after(button);
  const standalone=window.matchMedia('(display-mode: standalone)');
- if(!button)return;
  const dialog=document.createElement('dialog');
  dialog.id='aylinaInstallDialog';
  dialog.setAttribute('aria-labelledby','aylinaInstallTitle');
@@ -13,6 +20,7 @@
  <button type="button" autofocus>Fermer</button>`;
  document.body.append(dialog);
  dialog.querySelector('button').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('close',()=>{if(!button.hidden)button.focus({preventScroll:true});});
  const steps=document.getElementById('aylinaInstallSteps');
  const help=document.getElementById('aylinaInstallHelp');
  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent) ||
