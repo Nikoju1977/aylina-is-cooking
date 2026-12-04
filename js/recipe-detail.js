@@ -1,0 +1,16 @@
+'use strict';
+// Render only catalogue variants already accepted by the current exclusion filter.
+function appendRecipeDetail(card,recipe,choices){
+ const make=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};
+ const detail=make('details');
+ detail.className='recipe-detail';
+ detail.append(make('summary','Voir la recette'));
+ detail.append(make('p','Pour '+recipe.parts+' portions, variante proposée.'));
+ const ingredients=make('ul');
+ for(const [[key,grams]] of choices){
+  if(grams>0)ingredients.append(make('li',grams+' g · '+CHEF_INGREDIENTS[key][1]));
+ }
+ detail.append(ingredients,make('h4','Préparation'),make('p',recipe.steps),
+  make('p','Vérifiez les étiquettes, les traces et les quantités. Ce filtre ne garantit pas l’absence d’allergènes.'));
+ card.append(detail);
+}

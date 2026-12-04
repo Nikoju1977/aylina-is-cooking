@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+const {chromium,devices}=await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
+try{
+ const page=await browser.newPage(devices['Pixel 7']);page.setDefaultTimeout(5000);
+ const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+ await page.goto('http://127.0.0.1:4173/');
+ await page.getByRole('button',{name:/Trouver une recette/}).tap();
+ const search=page.getByRole('searchbox',{name:'Rechercher une recette'});
+ await search.fill('Galettes banane');
+ const card=page.locator('[data-adaptive=galettes]');
+ await card.getByText('Voir la recette',{exact:true}).tap();
+ assert.match(await card.innerText(),/180 g · Banane/);
+ assert.match(await card.innerText(),/Écraser la banane/);
+ await card.getByRole('button',{name:'Adapter et calculer les portions'}).tap();
+ const result=page.locator('#adaptiveCards [data-recipe=galettes]');
+ await result.waitFor();
+ assert.equal(await page.locator('#adaptiveStatus').evaluate(e=>e===document.activeElement),true);
+ await page.locator('#adaptiveParts').fill('6');
+ await page.locator('#adaptiveSuggest').tap();
+ await result.waitFor();
+ assert.match(await result.innerText(),/180 g — Banane/);
+ await page.locator('[data-mode=profile]').tap();
+ await page.locator('#foodProfile input[value=gluten]').check();
+ await page.locator('[data-mode=rec]').tap();
+ await page.locator('[data-adaptive=galettes]').getByText('Voir la recette',{exact:true}).tap();
+ assert.match(await page.locator('[data-adaptive=galettes]').innerText(),/Farine de riz/);
+ assert.doesNotMatch(await page.locator('[data-adaptive=galettes]').innerText(),/Farine de blé/);
+ assert.deepEqual(errors,[]);
+ console.log('Recipe search, direct detail, editable portions and exclusion filtering verified.');
+}finally{await browser.close();}
