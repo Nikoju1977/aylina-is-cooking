@@ -87,15 +87,16 @@ try{
  await page.locator('[data-mode=ia]').click();await page.locator('#adaptiveSearch').fill('');await page.locator('#adaptiveCategory').selectOption('Salé');await page.locator('#adaptiveSuggest').click();
  await page.locator('[data-recipe=veloute-carrot]').waitFor();assert.equal(await page.locator('#adaptiveCards > article').count(),12);
  await page.locator('#adaptiveMore').click();await page.waitForFunction(()=>document.querySelectorAll('#adaptiveCards > article').length===24);
- assert.match(await page.locator('#adaptiveStatus').innerText(),/24 sur 63/);
- for(const count of [36,48,60,63]){
+ assert.match(await page.locator('#adaptiveStatus').innerText(),/24 sur 65/);
+ for(const count of [36,48,60,65]){
   await page.locator('#adaptiveMore').click();
   await page.waitForFunction(n=>document.querySelectorAll('#adaptiveCards > article').length===n,count);
  }
  const recipeIds=await page.locator('#adaptiveCards > article').evaluateAll(cards=>cards.map(card=>card.dataset.recipe));
- assert.equal(new Set(recipeIds).size,63);
+ assert.equal(new Set(recipeIds).size,65);
  assert.equal(recipeIds.filter(id=>id.startsWith('libre-')).length,20);
- assert.equal(recipeIds.filter(id=>!id.startsWith('libre-')).length,43);
+ assert.equal(recipeIds.filter(id=>!id.startsWith('libre-')&&!id.startsWith('idee-')).length,43);
+ assert.equal(recipeIds.filter(id=>id.startsWith('idee-')).length,2);
  assert.equal(await page.locator('#adaptiveMore').isVisible(),false);
  await page.locator('[data-mode=rec]').click();await page.locator('#recipeSearch').fill('velouté brocoli');await page.locator('#recipeCategory').selectOption('Salé');assert.equal(await page.locator('.rec-card:visible').count(),1);
  await page.locator('[data-adaptive=veloute-broccoli] button').last().click();await page.locator('[data-recipe=veloute-broccoli]').waitFor();assert.match(await page.locator('[data-recipe=veloute-broccoli] .chef-output').innerText(),/Glucides estimés/);

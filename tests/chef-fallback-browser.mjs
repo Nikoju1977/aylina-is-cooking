@@ -23,6 +23,8 @@ try{
  await card.getByText(/^Glucides estimés/).waitFor();
  assert.match(await card.innerText(),/Écraser la banane/);
  await page.locator('#adaptiveCategory').selectOption('Goûter');
+ await page.getByRole('region',{name:'Idées de recettes'}).getByRole('button',{name:'Biscuits tendres banane et riz'}).tap();
+ await page.locator('#adaptiveCards [data-recipe=idee-biscuit-banane]').getByText(/^Glucides estimés/).waitFor();
  await page.locator('#adaptiveSearch').fill('sablé');
  await page.locator('#adaptiveParts').fill('4');
  await page.locator('#adaptiveSuggest').tap();
@@ -41,6 +43,7 @@ try{
  await page.locator('#adaptiveCards article').first().waitFor();
  assert.equal(await page.locator('#adaptiveCategory').inputValue(),'Goûter');
  assert.equal(await page.locator('#foodProfile input[value=milk]').isChecked(),true);
+ assert.equal(await page.getByRole('region',{name:'Idées de recettes'}).getByRole('button',{name:/Sablés/}).count(),0);
  await page.locator('#adaptiveSearch').fill('inexistant-zz');
  await page.locator('#adaptiveSuggest').tap();
  assert.match(await page.locator('#adaptiveStatus').innerText(),/ne correspond à cette recherche/);
