@@ -155,7 +155,7 @@ test('SVG DOM construction',()=>{for(const p of ['js/discovery.js','js/studio-ui
 
 test('motion design is local and respects reduced motion',()=>{assert.match(read('js/studio-ui.js'),/motion-scene/);assert.match(read('styles/studio.css'),/@keyframes aylina-rise/);assert.match(read('styles/studio.css'),/prefers-reduced-motion:reduce/);assert.doesNotMatch(read('js/studio-ui.js'),/\binnerHTML\s*=/);});
 
-test('112 recipes, low GI inspiration is ingredient based and respects exclusions',()=>{const c=vm.createContext({});for(const p of ['js/food.js','js/ciqual.js','js/chef-recipes.js','js/chef-catalog.js','js/chef-meals.js'])new vm.Script(read(p)).runInContext(c);c.data=JSON.parse(read('data/ciqual-2025.json'));const run=s=>vm.runInContext(s,c);assert.equal(run('CHEF_RECIPES.length'),112);assert.equal(run('CHEF_RECIPES.filter(lowGiInspired).length'),9);assert.equal(run("CHEF_RECIPES.every(r=>chefCompute(r,r.slots.map(s=>s[0]),4,new Map(validateCiqual(data).map(f=>[f[0],f])))?.nutrition.per>=0)"),true);assert.equal(run("chefChoices(CHEF_RECIPES.find(r=>r.id==='salmon-chickpeas'),['fish'],[])"),null);assert.equal(run("chefChoices(CHEF_RECIPES.find(r=>r.id==='lentil-salad'),[],['lentils'])"),null);});
+test('114 recipes, low GI inspiration is ingredient based and respects exclusions',()=>{const c=vm.createContext({});for(const p of ['js/food.js','js/ciqual.js','js/chef-recipes.js','js/chef-catalog.js','js/chef-meals.js'])new vm.Script(read(p)).runInContext(c);c.data=JSON.parse(read('data/ciqual-2025.json'));const run=s=>vm.runInContext(s,c);assert.equal(run('CHEF_RECIPES.length'),114);assert.equal(run('CHEF_RECIPES.filter(lowGiInspired).length'),9);assert.equal(run("CHEF_RECIPES.every(r=>chefCompute(r,r.slots.map(s=>s[0]),4,new Map(validateCiqual(data).map(f=>[f[0],f])))?.nutrition.per>=0)"),true);assert.equal(run("chefChoices(CHEF_RECIPES.find(r=>r.id==='salmon-chickpeas'),['fish'],[])"),null);assert.equal(run("chefChoices(CHEF_RECIPES.find(r=>r.id==='lentil-salad'),[],['lentils'])"),null);});
 
 test('pantry uses whole names, respects exclusions, and selects existing variants',()=>{
  const ctx=vm.createContext({document:{addEventListener(){}}});
@@ -180,4 +180,13 @@ test('all twenty open recipes have unique ids, licensed source and valid measure
  assert.equal(run("CHEF_RECIPES.filter(r=>r.openLicense).every(r=>r.slots.every(s=>s.length===1&&Number.isInteger(s[0][1])&&s[0][1]>0)&&[2,4,8].every(p=>Number.isFinite(chefCompute(r,r.slots.map(s=>s[0]),p,new Map(validateCiqual(raw).map(f=>[f[0],f])))?.nutrition.per)))"),true);
  assert.equal(run("chefChoices(CHEF_RECIPES.find(r=>r.id==='libre-crunch-quinoa'),[],['radis'])"),null);
  assert.equal(run("chefChoices(CHEF_RECIPES.find(r=>r.id==='libre-spinach-chickpea'),[],['pois chiches'])"),null);
+});
+
+test('sablé and sablés find two snack recipes with milk and wheat exclusions preserved',()=>{
+ const ctx=vm.createContext({});
+ for(const f of ['js/food.js','js/chef-recipes.js','js/chef-catalog.js','js/chef-meals.js'])vm.runInContext(read(f),ctx);
+ const run=s=>vm.runInContext(s,ctx);
+ assert.equal(run("CHEF_RECIPES.filter(r=>r.cat==='Goûter'&&recipeSearchMatches(r.title,'sablé')).length"),2);
+ assert.equal(run("CHEF_RECIPES.filter(r=>r.cat==='Goûter'&&recipeSearchMatches(r.title,'sables')&&chefChoices(r,['gluten'],[])).length"),1);
+ assert.equal(run("CHEF_RECIPES.filter(r=>r.cat==='Goûter'&&recipeSearchMatches(r.title,'sablé')&&chefChoices(r,['milk'],[])).length"),0);
 });

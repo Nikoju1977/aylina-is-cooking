@@ -30,3 +30,16 @@ function appendChefFallback(out,recipe,selected,parts,format,preparation){
  warning.textContent='Calcul nutritionnel indisponible : aucun total calculé. Vérifiez les ingrédients, les traces et les quantités.';
  out.append(list,preparation(recipe),warning);
 }
+
+function showChefEmpty(status,list,suggest){
+ const search=document.getElementById('adaptiveSearch'),type=document.getElementById('adaptiveCategory');
+ const query=search.value.trim();
+ const inCategory=r=>type.value==='ig'?lowGiInspired(r):!type.value||r.cat===type.value;
+ const matches=CHEF_RECIPES.some(r=>inCategory(r)&&recipeSearchMatches(r.title,query));
+ status.textContent=matches?'Aucune proposition retenue avec vos exclusions. Ne les levez pas pour obtenir un résultat.':
+  'Aucune proposition ne correspond à cette recherche dans le catalogue. Le Chef ne crée pas une recette à partir d’un mot.';
+ if(query&&CHEF_RECIPES.some(r=>inCategory(r)&&chefChoices(r,foodExclusions,foodTerms))){
+  const action=document.createElement('button');action.type='button';action.textContent='Voir d’autres recettes de cette catégorie';
+  action.onclick=()=>{search.value='';suggest.click();};list.append(action);
+ }
+}

@@ -28,3 +28,11 @@ function lowGiInspired(recipe){
  if(recipe?.giEvidence==='not-assessed')return false;
  return !!recipe?.slots.some(slot=>slot.length&&slot.every(o=>o[1]>0&&GI_LEGUMES.has(o[0])));
 }
+
+// Original snack recipes; quantities for four portions, not tested in a kitchen.
+addCulinaryProposal('sables-beurre','Sablés au beurre','Goûter',
+ [[['wheat',120]],[['butter',80]],[['sugar',35]]],
+ 'Mélanger la farine et le sucre. Incorporer le beurre froid en dés du bout des doigts, puis presser pour former une pâte. Réfrigérer 30 minutes. Étaler à 5 mm, découper et cuire à 170 °C pendant 12 à 16 minutes, jusqu’à ce que les bords dorent. Laisser refroidir sur une grille.');
+addCulinaryProposal('sables-riz-citron','Sablés de riz au citron','Goûter',
+ [[['rice',90]],[['starch',30]],[['butter',75]],[['sugar',35]],[['lemon',8]]],
+ 'Mélanger farine de riz, fécule et sucre. Sabler avec le beurre froid, ajouter le jus de citron et presser pour former une pâte. Réfrigérer 30 minutes. Former des petits disques de 5 mm et cuire à 165 °C pendant 13 à 17 minutes, jusqu’à légère coloration. Laisser refroidir avant de déplacer.');
