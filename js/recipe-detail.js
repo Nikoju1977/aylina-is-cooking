@@ -19,3 +19,14 @@ function appendRecipeDetail(card,recipe,choices){
  }
  card.append(detail);
 }
+
+function appendChefFallback(out,recipe,selected,parts,format,preparation){
+ const list=document.createElement('ul'),warning=document.createElement('p');
+ for(const [key,grams] of selected)if(grams>0){
+  const item=document.createElement('li');
+  item.textContent=format(grams*parts/recipe.parts)+' g — '+CHEF_INGREDIENTS[key][1];
+  list.append(item);
+ }
+ warning.textContent='Calcul nutritionnel indisponible : aucun total calculé. Vérifiez les ingrédients, les traces et les quantités.';
+ out.append(list,preparation(recipe),warning);
+}
