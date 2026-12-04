@@ -1,0 +1,19 @@
+#aylinaInstall[hidden] { display: none; }
+#aylinaInstall, #aylinaInstallDialog button {
+  min-height: 44px; margin-top: 10px; padding: 8px 16px;
+  font: inherit; font-weight: 700; border: 1px solid #977450; border-radius: 12px;
+  color: #422910; background: #fff3dc; cursor: pointer;
+}
+#aylinaInstall:focus-visible, #aylinaInstallDialog button:focus-visible {
+  outline: 3px solid #376ba4; outline-offset: 3px;
+}
+#aylinaInstallDialog {
+  position: fixed; inset: 0; margin: auto;
+  width: min(440px, calc(100% - 32px)); max-height: 85vh; overflow-y: auto;
+  padding: 20px; border: 1px solid #977450; border-radius: 20px;
+  background: #fffaf0; color: #342516; line-height: 1.5;
+}
+#aylinaInstallDialog::backdrop { background: rgb(0 0 0 / 65%); }
+#aylinaInstallDialog p, #aylinaInstallDialog ol { margin-top: 10px; }
+#aylinaInstallDialog ol { padding-left: 25px; }
+#aylinaInstallDialog li + li { margin-top: 7px; }
