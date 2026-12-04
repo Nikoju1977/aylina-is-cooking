@@ -42,3 +42,62 @@ document.addEventListener('DOMContentLoaded',()=>{
  category.addEventListener('change',draw);
  document.addEventListener('aylina:food-profile',draw);draw();
 });
+
+const CHEF_PORTION_WORDS=['','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze'];
+function chefPhrase(raw,defaultParts){
+ let t=foodNormalize(raw).replace(/[’']/g,' ').replace(/[^a-z0-9,; -]+/g,' ').replace(/\s+/g,' ').trim();
+ if(!t)return {error:'Décris le plat ou le goûter que tu cherches.'};
+ if(/\b(sans|allergie|allergique|intolerance|intolerant|exclure|eviter)\b/.test(t))return {error:'Pour exclure un ingrédient, règle d’abord tes exclusions dans Profil. Elles restent actives pendant la recherche.'};
+ let parts=defaultParts;const qualifiers=t.match(/\bpour\s+(\w+)(?:\s+(?:personnes?|portions?))?\b/);
+ if(qualifiers){const n=qualifiers[1];parts=/^\d+$/.test(n)?Number(n):n==='une'?1:CHEF_PORTION_WORDS.indexOf(n);t=t.replace(qualifiers[0],' ').replace(/\s+/g,' ').trim();}
+ if(!Number.isInteger(parts)||parts<1||parts>48)return {error:'Indique un nombre de 1 à 48 portions : par exemple « pour quatre » ou « pour 4 ».'};
+ let [request,pantryText,...excess]=t.split(/\bavec\b/);
+ if(excess.length)return {error:'Écris « avec » une seule fois, puis sépare tes ingrédients par des virgules.'};
+ const categories={gouter:['Goûter'],dessert:['Fruit','Chocolat','Fête','Goûter'],fruit:['Fruit'],sale:['Salé'],plat:['Salé'],dejeuner:['Salé'],diner:['Salé']};
+ let cats=[];
+ request=request.trim().replace(/^(?:je veux |je voudrais |j aimerais |propose moi |donne moi )?(?:un |une |des |du )?/,'').trim();
+ const first=request.match(/^(\w+)\b/);
+ if(first&&Object.hasOwn(categories,first[1])){cats=categories[first[1]];request=request.slice(first[0].length).trim();}
+ const ingredients=new Map();
+ for(const [id,rec] of Object.entries(CHEF_INGREDIENTS)){
+  for(const name of [rec[1],...(PANTRY_ALIASES[id]||[]),...(id==='lemon'?['citronne','citronnee']:id==='radish'?['radis']:[])]){
+   const key=foodNormalize(name);if(!ingredients.has(key))ingredients.set(key,id);else if(ingredients.get(key)!==id)ingredients.set(key,null);
+  }
+ }
+ const clean=s=>s.trim().replace(/^(?:de la |du |des |de |d |la |le |les |un |une )/,'').trim();
+ const split=s=>(s||'').trim().split(/\s+et\s+|[,;]/).map(clean).filter(Boolean);
+ const stocked=split(pantryText);if(pantryText!==undefined&&!stocked.length)return {error:'Ajoute les ingrédients après « avec », ou retire ce mot.'};
+ const desired=split(request.replace(/^(?:au|aux|a la)\s+/,''));
+ const unknown=stocked.filter(x=>!ingredients.get(x));
+ if(unknown.length)return {error:'Ingrédient non reconnu : '+unknown.join(', ')+'. Essaie un nom précis du catalogue.'};
+ if(stocked.length+desired.length>6)return {error:'Limite la recherche à six ingrédients à la fois.'};
+ let named='';
+ if(desired.some(x=>!ingredients.get(x))){
+  if(desired.length===1&&CHEF_RECIPES.some(r=>(!cats.length||cats.includes(r.cat))&&recipeSearchMatches(r.title,desired[0])))named=desired[0];
+  else return {error:'Je n’ai pas compris « '+desired.join(', ')+' ». Essaie un nom de plat ou un ingrédient précis.'};
+ }
+ const have=[...new Set(stocked.map(x=>ingredients.get(x)))];
+ const want=named?[]:[...new Set(desired.map(x=>ingredients.get(x)))];
+ return {cats,parts,named,have,want};
+}
+function chefPhraseMatches(plan,alternatives=false){
+ const required=[...new Set(alternatives?plan.want:[...plan.want,...plan.have])];
+ const out=[];
+ for(const recipe of CHEF_RECIPES){
+  if(plan.cats.length&&!plan.cats.includes(recipe.cat)||plan.named&&!recipeSearchMatches(recipe.title,plan.named))continue;
+  const slots=chefChoices(recipe,foodExclusions,foodTerms);
+  if(!slots)continue;
+  const take=(i,left)=>{
+   if(i===slots.length)return left.length?null:[];
+   for(const option of slots[i]){
+    const tail=take(i+1,option[1]>0?left.filter(key=>key!==option[0]):left);
+    if(tail)return [option,...tail];
+   }
+   return null;
+  };
+  const selection=take(0,required);
+  if(selection)out.push({recipe,selection});
+  if(out.length>=8)break;
+ }
+ return out;
+}
