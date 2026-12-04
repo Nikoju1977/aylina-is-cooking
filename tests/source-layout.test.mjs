@@ -175,6 +175,8 @@ test('all twenty open recipes have unique ids, licensed source and valid measure
  const run=s=>vm.runInContext(s,ctx);
  assert.equal(run("CHEF_RECIPES.filter(r=>r.openLicense===OPEN_CULINARY_LICENSE).length"),20);
  assert.equal(run("new Set(CHEF_RECIPES.map(r=>r.id)).size===CHEF_RECIPES.length"),true);
+ assert.equal(run("CHEF_RECIPES.filter(lowGiInspired).length"),9);
+ assert.equal(run("CHEF_RECIPES.filter(r=>r.openLicense).some(lowGiInspired)"),false);
  assert.equal(run("CHEF_RECIPES.filter(r=>r.openLicense).every(r=>r.slots.every(s=>s.length===1&&Number.isInteger(s[0][1])&&s[0][1]>0)&&[2,4,8].every(p=>Number.isFinite(chefCompute(r,r.slots.map(s=>s[0]),p,new Map(validateCiqual(raw).map(f=>[f[0],f])))?.nutrition.per)))"),true);
  assert.equal(run("chefChoices(CHEF_RECIPES.find(r=>r.id==='libre-crunch-quinoa'),[],['radis'])"),null);
  assert.equal(run("chefChoices(CHEF_RECIPES.find(r=>r.id==='libre-spinach-chickpea'),[],['pois chiches'])"),null);

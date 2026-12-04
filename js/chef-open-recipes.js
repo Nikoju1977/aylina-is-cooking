@@ -32,5 +32,5 @@ const OPEN_CULINARY_RECIPES=[
  ['quinoa-tomato-whitebean','Quinoa à la tomate et aux haricots blancs',[['quinoa',280],['whitebeans',320],['tomato',280],['onion',70],['oil',16]],'Faire suer l’oignon, ajouter la tomate coupée et cuire quelques minutes. Ajouter le quinoa et les haricots blancs déjà cuits, puis réchauffer à cœur.']
 ];
 for(const [id,title,foods,steps] of OPEN_CULINARY_RECIPES){
- CHEF_RECIPES.push({id:'libre-'+id,title,cat:'Salé',parts:4,slots:foods.map(food=>[food]),steps,openLicense:OPEN_CULINARY_LICENSE});
+ CHEF_RECIPES.push({id:'libre-'+id,title,cat:'Salé',parts:4,slots:foods.map(food=>[food]),steps,giEvidence:'not-assessed',openLicense:OPEN_CULINARY_LICENSE});
 }
