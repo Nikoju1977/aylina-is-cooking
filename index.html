@@ -37,7 +37,7 @@
 <div class="screen" id="screen-ia" style="overflow-y:auto">
 <div class="hero"><span class="hero-emoji">🧑‍🍳</span><h1>Chef créatif</h1><p>Idées culinaires locales</p></div>
 <div style="padding:0 20px;max-width:600px;margin:0 auto">
-<div class="card"><p>Chef local : sélection parmi les recettes intégrées, sans IA distante, microphone ni transfert de données.</p><div class="ig"><label for="chefCategory">Envie de…</label><select id="chefCategory" style="font:inherit;padding:12px;border-radius:10px;background:var(--bg2);color:var(--text);border:1px solid var(--border-c)"><option value="">Surprise</option><option>Goûter</option><option>Fête</option><option>Fruit</option><option>Chocolat</option></select></div><button class="btn-p" type="button" id="chefButton">Trouver un dessert</button><p id="chefSuggestion" role="status" style="white-space:pre-wrap;margin:12px 0"></p><p>Recettes indicatives non testées en cuisine ; vérifier ingrédients, cuisson et allergènes.</p>
+<div class="card"><p>Chef local : recettes intégrées, sans microphone ni transfert automatique.</p><div class="ig"><label for="chefCategory">Envie de…</label><select id="chefCategory" style="font:inherit;padding:12px;border-radius:10px;background:var(--bg2);color:var(--text);border:1px solid var(--border-c)"><option value="">Surprise</option><option>Goûter</option><option>Fête</option><option>Fruit</option><option>Chocolat</option></select></div><button class="btn-p" type="button" id="chefButton">Trouver un dessert</button><p id="chefSuggestion" role="status" style="white-space:pre-wrap;margin:12px 0"></p><p>Recettes indicatives non testées en cuisine ; vérifier ingrédients, cuisson et allergènes.</p>
 <button class="btn-p" id="clearOldProfile" type="button">Effacer l’ancien profil et sa clé enregistrée</button><p id="privacyNotice" role="status" aria-live="polite"></p></div>
 </div>
 </div>
@@ -79,7 +79,7 @@
 <div class="sn-guide-actions"><button class="sn-guide-dock" type="button" aria-label="Déplacer le bouton d'aide de l'autre côté">Changer de côté</button><button class="sn-guide-close" type="button">Fermer ×</button></div>
 <span class="sn-guide-caption">STUDIO NIKO / GUIDE INTÉGRÉ</span>
 <h2 id="studio-niko-guide-title">aylina-is-cooking</h2>
-<p>Calcul alimentaire par portion ; chef local et recettes intégrées. IA distante suspendue.</p>
+<p>Calcul par portion ; chef local et Groq facultatif.</p>
 <h3>Premiers pas</h3>
 <ol><li>Renseignez les glucides totaux et le nombre entier de portions.</li><li>Vérifiez les valeurs avant le calcul.</li><li>Consultez les idées culinaires et favoris locaux.</li></ol>
 <h3>Avant de commencer</h3>
@@ -106,6 +106,7 @@
 <script src="js/install.js"></script>
 <link rel="stylesheet" href="styles/home-ux.css">
 <script src="js/home-ux.js"></script>
+<script src="js/chef-groq.js"></script>
 <!-- /STUDIO NIKO — MODE D'EMPLOI INTÉGRÉ -->
 </body>
 </html>
