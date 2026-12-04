@@ -202,3 +202,20 @@ test('eight extra ideas have Ciqual values and quick picks do not bypass exclusi
  assert.equal(run("foodExclusions=['milk'];chefQuickIdeas('Goûter').some(r=>r.id.startsWith('sables-'))"),false);
  assert.equal(run("foodExclusions=['egg'];chefQuickIdeas('Goûter').some(r=>r.id==='idee-muffin-pomme')"),false);
 });
+
+test('French phrase distinguishes pantry, desired ingredient, portions and exclusions',()=>{
+ const ctx=vm.createContext({document:{addEventListener(){}}});
+ for(const p of ['js/food.js','js/chef-recipes.js','js/chef-catalog.js','js/chef-meals.js','js/chef-open-recipes.js','js/chef-ideas.js','js/pantry.js'])vm.runInContext(read(p),ctx);
+ const run=s=>vm.runInContext(s,ctx);
+ const sentence="Un goûter au citron pour quatre avec de la farine de riz";
+ ctx.sentence=sentence;
+ assert.deepEqual(JSON.parse(run('JSON.stringify(chefPhrase(sentence,2))')),
+  {cats:['Goûter'],parts:4,named:'',have:['rice'],want:['lemon']});
+ assert.equal(run("chefPhraseMatches(chefPhrase(sentence,2)).some(r=>r.recipe.id==='sables-riz-citron')"),true);
+ assert.equal(run("chefPhrase('un goûter avec glufo',4).error.includes('non reconnu')"),true);
+ assert.equal(run("chefPhrase('un goûter sans lait',4).error.includes('Profil')"),true);
+ assert.equal(run("chefPhrase('goûter pour 200 personnes',4).error.includes('1 à 48')"),true);
+ assert.equal(run("chefPhraseMatches(chefPhrase('goûter au citron avec radis',4)).length"),0);
+ assert.equal(run("chefPhraseMatches(chefPhrase('goûter au citron avec radis',4),true).some(r=>r.recipe.id==='sables-riz-citron')"),true);
+ assert.equal(run("foodExclusions=['milk'];chefPhraseMatches(chefPhrase(sentence,4)).some(r=>r.recipe.id==='sables-riz-citron')"),false);
+});

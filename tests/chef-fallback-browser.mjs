@@ -47,6 +47,24 @@ try{
  await page.locator('#adaptiveSearch').fill('inexistant-zz');
  await page.locator('#adaptiveSuggest').tap();
  assert.match(await page.locator('#adaptiveStatus').innerText(),/ne correspond à cette recherche/);
+ const phrase=page.locator('#chefPhrasePanel');
+ await phrase.getByLabel('Décris ta recette').fill('Un goûter au citron pour quatre avec de la farine de riz');
+ await phrase.getByRole('button',{name:'Comprendre ma demande'}).tap();
+ assert.match(await phrase.getByRole('status').innerText(),/Goûter.*4 portions.*Citron.*Farine de riz/);
+ await phrase.getByRole('button',{name:'Chercher avec ces critères'}).tap();
+ assert.equal(await phrase.getByText('Sablés de riz au citron',{exact:true}).count(),0);
+ await page.locator('[data-mode=profile]').tap();await page.locator('#foodReset').tap();
+ await page.locator('[data-mode=ia]').tap();
+ await phrase.getByRole('button',{name:'Comprendre ma demande'}).tap();
+ await phrase.getByRole('button',{name:'Chercher avec ces critères'}).tap();
+ const result=phrase.locator('#chefPhraseResults details').filter({hasText:'Sablés de riz au citron'});
+ await result.locator('summary').tap();
+ await result.getByText(/^Glucides estimés/).waitFor();
+ assert.match(await result.innerText(),/À prévoir.*Beurre/);
+ await phrase.getByLabel('Décris ta recette').fill('Goûter avec glufo');
+ await phrase.getByRole('button',{name:'Comprendre ma demande'}).tap();
+ assert.match(await phrase.getByRole('status').innerText(),/non reconnu : glufo/);
+ assert.equal(await phrase.getByRole('button',{name:'Chercher avec ces critères'}).isVisible(),false);
  assert.deepEqual(errors,[]);
  console.log('Chef still shows recipes when Ciqual is unavailable and restores estimates after retry.');
 }finally{await browser.close();}
