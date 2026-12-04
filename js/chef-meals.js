@@ -25,5 +25,6 @@ const meals=[
 ];
 for(const [id,title,slots,steps] of meals)addCulinaryProposal(id,title,'Salé',slots,steps);
 function lowGiInspired(recipe){
+ if(recipe?.giEvidence==='not-assessed')return false;
  return !!recipe?.slots.some(slot=>slot.length&&slot.every(o=>o[1]>0&&GI_LEGUMES.has(o[0])));
 }

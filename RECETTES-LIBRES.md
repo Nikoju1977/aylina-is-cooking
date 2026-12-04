@@ -1,0 +1,7 @@
+# Collection libre Aylina : cuisine du quotidien
+
+Les 20 nouvelles recettes de [js/chef-open-recipes.js](js/chef-open-recipes.js) sont des créations Niko Studio Design mises à disposition sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Citer le studio, fournir le lien vers la licence et signaler les modifications. Cette autorisation concerne ce lot uniquement : elle ne change pas la licence du reste du dépôt ni celle des données tierces. Aucun texte de recette, photo ou donnée propriétaire n’a été importé.
+
+- Référence nutritionnelle : [Anses, Ciqual 2025, V1](https://doi.org/10.57745/RDMHWY), Licence Ouverte Etalab 2.0. Les ingrédients sont associés à leur identifiant Ciqual et à leur état cru ou cuit. Les glucides sont des estimations pour les masses indiquées, divisées par le nombre de portions. Ne pas utiliser pour calculer un traitement.
+- Repères de composition, pas prescriptions : [Assurance Maladie, organiser ses repas](https://www.ameli.fr/assure/sante/themes/diabete-adulte/diabete-vivre-quotidien/equilibre-alimentaire/gerer-alimentation-repas). Aucune de ces recettes n’a fait l’objet d’une mesure d’index glycémique ou d’une validation clinique ou culinaire.
+- Allergènes : le filtre écarte les ingrédients connus et termes sélectionnés ; il ne détecte pas les traces, contaminations croisées ni toutes les allergies possibles. Vérifier les emballages, les substitutions et les ustensiles. [Anses, allergies et étiquetage de précaution](https://www.anses.fr/fr/system/files/NUT-Ra-AllergiesEtiquetage.pdf).

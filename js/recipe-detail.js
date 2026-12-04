@@ -12,5 +12,10 @@ function appendRecipeDetail(card,recipe,choices){
  }
  detail.append(ingredients,make('h4','Préparation'),make('p',recipe.steps),
   make('p','Vérifiez les étiquettes, les traces et les quantités. Ce filtre ne garantit pas l’absence d’allergènes.'));
+ if(recipe.openLicense===OPEN_CULINARY_LICENSE){
+  const source=make('a','Niko Studio Design · CC BY 4.0');
+  source.href=OPEN_CULINARY_LICENSE;source.target='_blank';source.rel='noopener noreferrer';
+  detail.append(source);
+ }
  card.append(detail);
 }
