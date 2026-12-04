@@ -27,6 +27,17 @@ try{
  await page.locator('[data-adaptive=galettes]').getByText('Voir la recette',{exact:true}).tap();
  assert.match(await page.locator('[data-adaptive=galettes]').innerText(),/Farine de riz/);
  assert.doesNotMatch(await page.locator('[data-adaptive=galettes]').innerText(),/Farine de blé/);
+ await page.locator('#recipeSearch').fill('');
+ await page.locator('#recipeCategory').selectOption('libre');
+ assert.match(await page.locator('#recipeCount').innerText(),/^20 recette/);
+ const openCard=page.locator('[data-adaptive=libre-crunch-quinoa]');
+ await openCard.getByText('Voir la recette',{exact:true}).tap();
+ assert.match(await openCard.innerText(),/Concombre cru/);
+ assert.equal(await openCard.getByRole('link',{name:/CC BY 4.0/}).getAttribute('href'),'https://creativecommons.org/licenses/by/4.0/');
+ await openCard.getByRole('button',{name:'Adapter et calculer les portions'}).tap();
+ const openResult=page.locator('#adaptiveCards [data-recipe=libre-crunch-quinoa]');
+ await openResult.waitFor();
+ assert.match(await openResult.innerText(),/Glucides estimés/);
  assert.deepEqual(errors,[]);
  console.log('Recipe search, direct detail, editable portions and exclusion filtering verified.');
 }finally{await browser.close();}

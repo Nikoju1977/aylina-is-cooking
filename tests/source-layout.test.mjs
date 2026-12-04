@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('all seven source assets fit the Autopilot limit; script order preserved',()=>{
  const html=read('index.html');
- const paths=['index.html','styles/base.css','styles/components.css','styles/guide.css','js/storage.js','js/food.js','js/nutrition.js','js/ciqual.js','js/app.js','js/food-init.js','js/chef-recipes.js','js/chef-catalog.js','js/chef-meals.js','js/pantry.js','js/chef-ui.js','js/culinary-library.js','js/off-data.js','js/off-ui.js','js/guide.js','js/studio-ui.js','js/recipe-detail.js','js/discovery.js','js/glycemic.js','js/privacy.js','js/offline.js','js/install.js','js/home-ux.js','styles/home-ux.css','styles/install.css','styles/pantry.css','styles/discovery.css','styles/food.css','styles/studio.css','styles/studio-components.css'];
+ const paths=['index.html','styles/base.css','styles/components.css','styles/guide.css','js/storage.js','js/food.js','js/nutrition.js','js/ciqual.js','js/app.js','js/food-init.js','js/chef-recipes.js','js/chef-catalog.js','js/chef-meals.js','js/chef-open-recipes.js','js/pantry.js','js/chef-ui.js','js/culinary-library.js','js/off-data.js','js/off-ui.js','js/guide.js','js/studio-ui.js','js/recipe-detail.js','js/discovery.js','js/glycemic.js','js/privacy.js','js/offline.js','js/install.js','js/home-ux.js','styles/home-ux.css','styles/install.css','styles/pantry.css','styles/discovery.css','styles/food.css','styles/studio.css','styles/studio-components.css'];
  for(const p of paths)assert.ok(Buffer.byteLength(read(p))<=8000,p);
  assert.deepEqual([...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]),paths.filter(p=>p.endsWith('.js')));
  for(const p of paths.slice(1,4))assert.ok(html.includes('href="'+p+'"'));
@@ -166,4 +166,16 @@ test('pantry uses whole names, respects exclusions, and selects existing variant
  assert.equal(vm.runInContext("pantryMatch('banane, bananes',[],[]).results[0].matches",ctx),1);
  assert.equal(vm.runInContext("pantryMatch('banane, farine de riz',['gluten'],['banane']).results.some(r=>r.recipe.id==='galettes')",ctx),false);
  assert.equal(vm.runInContext("pantryMatch('banane, farine de riz',['gluten'],[]).results.find(r=>r.recipe.id==='galettes').ingredients.some(i=>i.name.includes('blé'))",ctx),false);
+});
+
+test('all twenty open recipes have unique ids, licensed source and valid measured masses',()=>{
+ const ctx=vm.createContext({});
+ for(const f of ['js/food.js','js/ciqual.js','js/chef-recipes.js','js/chef-catalog.js','js/chef-meals.js','js/chef-open-recipes.js'])vm.runInContext(read(f),ctx);
+ ctx.raw=JSON.parse(read('data/ciqual-2025.json'));
+ const run=s=>vm.runInContext(s,ctx);
+ assert.equal(run("CHEF_RECIPES.filter(r=>r.openLicense===OPEN_CULINARY_LICENSE).length"),20);
+ assert.equal(run("new Set(CHEF_RECIPES.map(r=>r.id)).size===CHEF_RECIPES.length"),true);
+ assert.equal(run("CHEF_RECIPES.filter(r=>r.openLicense).every(r=>r.slots.every(s=>s.length===1&&Number.isInteger(s[0][1])&&s[0][1]>0)&&[2,4,8].every(p=>Number.isFinite(chefCompute(r,r.slots.map(s=>s[0]),p,new Map(validateCiqual(raw).map(f=>[f[0],f])))?.nutrition.per)))"),true);
+ assert.equal(run("chefChoices(CHEF_RECIPES.find(r=>r.id==='libre-crunch-quinoa'),[],['radis'])"),null);
+ assert.equal(run("chefChoices(CHEF_RECIPES.find(r=>r.id==='libre-spinach-chickpea'),[],['pois chiches'])"),null);
 });
