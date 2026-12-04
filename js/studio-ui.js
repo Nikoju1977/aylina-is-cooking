@@ -47,7 +47,7 @@
  ]);
  banner.append(scene);home.append(banner);
  const stats=element('div','studio-stats');for(const [v,t] of [['3 484','Aliments Ciqual'],['14','Catégories d’allergènes'],[String(CHEF_RECIPES.length),'Propositions adaptatives']]){const e=element('div');e.append(element('strong','',v),element('span','',t));stats.append(e);}home.append(stats);
- const grid=element('div','studio-grid');for(const k of order.slice(1)){const b=element('button','studio-tile');b.type='button';const i=element('span','studio-tile-icon');i.append(svg(k));b.append(i,element('strong','',meta[k][0]),element('span','',meta[k][2]));b.onclick=()=>goTab(k);grid.append(b);}home.append(grid);
+ const grid=element('div','studio-grid');for(const k of order.slice(1)){const b=element('button','studio-tile');b.type='button';b.dataset.destination=k;const i=element('span','studio-tile-icon');i.append(svg(k));b.append(i,element('strong','',meta[k][0]),element('span','',meta[k][2]));b.onclick=()=>goTab(k);grid.append(b);}home.append(grid);
  const warning=element('p','studio-note','Outil culinaire : vérifiez les étiquettes, les traces et les quantités. Aucun calcul de dose ou garantie allergénique.');home.append(warning);
  const oldGo=goTab;
  goTab=function(k){if(!SCREENS.includes(k))return;oldGo(k);for(const b of nav.children)b.setAttribute('aria-current',b.dataset.mode===k?'page':'false');$('screen-'+k).scrollTop=0;};
