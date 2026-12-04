@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('all seven source assets fit the Autopilot limit; script order preserved',()=>{
  const html=read('index.html');
- const paths=['index.html','styles/base.css','styles/components.css','styles/guide.css','js/storage.js','js/food.js','js/nutrition.js','js/ciqual.js','js/app.js','js/food-init.js','js/chef-recipes.js','js/chef-catalog.js','js/chef-meals.js','js/chef-open-recipes.js','js/chef-ideas.js','js/pantry.js','js/chef-ui.js','js/culinary-library.js','js/off-data.js','js/off-ui.js','js/guide.js','js/studio-ui.js','js/recipe-detail.js','js/discovery.js','js/glycemic.js','js/privacy.js','js/offline.js','js/install.js','js/home-ux.js','styles/home-ux.css','styles/install.css','styles/pantry.css','styles/discovery.css','styles/food.css','styles/studio.css','styles/studio-components.css'];
+ const paths=['index.html','styles/base.css','styles/components.css','styles/guide.css','js/storage.js','js/food.js','js/nutrition.js','js/ciqual.js','js/app.js','js/food-init.js','js/chef-recipes.js','js/chef-catalog.js','js/chef-meals.js','js/chef-open-recipes.js','js/chef-ideas.js','js/pantry.js','js/chef-ui.js','js/culinary-library.js','js/off-data.js','js/off-ui.js','js/guide.js','js/studio-ui.js','js/recipe-detail.js','js/discovery.js','js/glycemic.js','js/privacy.js','js/offline.js','js/install.js','js/home-ux.js','js/chef-groq.js','styles/home-ux.css','styles/install.css','styles/pantry.css','styles/discovery.css','styles/food.css','styles/studio.css','styles/studio-components.css'];
  for(const p of paths)assert.ok(Buffer.byteLength(read(p))<=8000,p);
  assert.deepEqual([...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]),paths.filter(p=>p.endsWith('.js')));
  for(const p of paths.slice(1,4))assert.ok(html.includes('href="'+p+'"'));
@@ -218,4 +218,23 @@ test('French phrase distinguishes pantry, desired ingredient, portions and exclu
  assert.equal(run("chefPhraseMatches(chefPhrase('goûter au citron avec radis',4)).length"),0);
  assert.equal(run("chefPhraseMatches(chefPhrase('goûter au citron avec radis',4),true).some(r=>r.recipe.id==='sables-riz-citron')"),true);
  assert.equal(run("foodExclusions=['milk'];chefPhraseMatches(chefPhrase(sentence,4)).some(r=>r.recipe.id==='sables-riz-citron')"),false);
+});
+
+test('Groq handler denies missing opt-in or invalid credentials; rejects invented ids',async()=>{
+ const {makeHandler,parseChefResult}=await import('../api/chef-groq.mjs');
+ const token='x'.repeat(32),recipes=[{id:'one',title:'Compote'}];
+ let calls=0;
+ const env={GROQ_API_KEY:'mock',AYLINA_CHEF_ACCESS_TOKEN:token};
+ const handler=makeHandler({env,fetchImpl:async(url,options)=>{calls++;assert.equal(url,'https://api.groq.com/openai/v1/chat/completions');assert.equal(JSON.parse(options.body).model,'openai/gpt-oss-120b');return {ok:true,json:async()=>({choices:[{message:{content:'{"ids":["one"]}'}}]})}},now:()=>10000});
+ const req={method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:{style:'simple',recipes}};
+ const call=async(request)=>{const r={setHeader(){},status(n){this.code=n;return this},json(x){this.body=x;return this}};await handler(request,r);return r;};
+ assert.equal((await call(req)).code,503);
+ env.AYLINA_GROQ_FREE_CONFIRMED='1';
+ assert.equal((await call({...req,headers:{}})).code,401);
+ assert.equal((await call({...req,body:{...req.body,allergies:['milk']}})).code,400);
+ assert.equal(calls,0);
+ assert.deepEqual((await call(req)).body,{ids:['one']});
+ assert.equal((await call(req)).code,429);assert.equal(calls,1);
+ assert.equal(parseChefResult('{"ids":["unknown"]}',recipes),null);
+ assert.equal(parseChefResult('{"ids":["one","one"]}',recipes),null);
 });
