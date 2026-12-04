@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('all seven source assets fit the Autopilot limit; script order preserved',()=>{
  const html=read('index.html');
- const paths=['index.html','styles/base.css','styles/components.css','styles/guide.css','js/storage.js','js/food.js','js/nutrition.js','js/ciqual.js','js/app.js','js/food-init.js','js/chef-recipes.js','js/chef-catalog.js','js/chef-meals.js','js/chef-open-recipes.js','js/pantry.js','js/chef-ui.js','js/culinary-library.js','js/off-data.js','js/off-ui.js','js/guide.js','js/studio-ui.js','js/recipe-detail.js','js/discovery.js','js/glycemic.js','js/privacy.js','js/offline.js','js/install.js','js/home-ux.js','styles/home-ux.css','styles/install.css','styles/pantry.css','styles/discovery.css','styles/food.css','styles/studio.css','styles/studio-components.css'];
+ const paths=['index.html','styles/base.css','styles/components.css','styles/guide.css','js/storage.js','js/food.js','js/nutrition.js','js/ciqual.js','js/app.js','js/food-init.js','js/chef-recipes.js','js/chef-catalog.js','js/chef-meals.js','js/chef-open-recipes.js','js/chef-ideas.js','js/pantry.js','js/chef-ui.js','js/culinary-library.js','js/off-data.js','js/off-ui.js','js/guide.js','js/studio-ui.js','js/recipe-detail.js','js/discovery.js','js/glycemic.js','js/privacy.js','js/offline.js','js/install.js','js/home-ux.js','styles/home-ux.css','styles/install.css','styles/pantry.css','styles/discovery.css','styles/food.css','styles/studio.css','styles/studio-components.css'];
  for(const p of paths)assert.ok(Buffer.byteLength(read(p))<=8000,p);
  assert.deepEqual([...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]),paths.filter(p=>p.endsWith('.js')));
  for(const p of paths.slice(1,4))assert.ok(html.includes('href="'+p+'"'));
@@ -189,4 +189,16 @@ test('sablé and sablés find two snack recipes with milk and wheat exclusions p
  assert.equal(run("CHEF_RECIPES.filter(r=>r.cat==='Goûter'&&recipeSearchMatches(r.title,'sablé')).length"),2);
  assert.equal(run("CHEF_RECIPES.filter(r=>r.cat==='Goûter'&&recipeSearchMatches(r.title,'sables')&&chefChoices(r,['gluten'],[])).length"),1);
  assert.equal(run("CHEF_RECIPES.filter(r=>r.cat==='Goûter'&&recipeSearchMatches(r.title,'sablé')&&chefChoices(r,['milk'],[])).length"),0);
+});
+
+test('eight extra ideas have Ciqual values and quick picks do not bypass exclusions',()=>{
+ const ctx=vm.createContext({document:{addEventListener(){}}});
+ for(const f of ['js/food.js','js/ciqual.js','js/chef-recipes.js','js/chef-catalog.js','js/chef-meals.js','js/chef-open-recipes.js','js/chef-ideas.js'])vm.runInContext(read(f),ctx);
+ ctx.raw=JSON.parse(read('data/ciqual-2025.json'));
+ const run=s=>vm.runInContext(s,ctx);
+ assert.equal(run("CHEF_RECIPES.filter(r=>r.id.startsWith('idee-')).length"),8);
+ assert.equal(run("CHEF_RECIPES.filter(r=>r.id.startsWith('idee-')).every(r=>Number.isFinite(chefCompute(r,r.slots.map(s=>s[0]),4,new Map(validateCiqual(raw).map(f=>[f[0],f])))?.nutrition.per))"),true);
+ assert.equal(run("chefQuickIdeas('Goûter').some(r=>r.id==='sables-beurre')"),true);
+ assert.equal(run("foodExclusions=['milk'];chefQuickIdeas('Goûter').some(r=>r.id.startsWith('sables-'))"),false);
+ assert.equal(run("foodExclusions=['egg'];chefQuickIdeas('Goûter').some(r=>r.id==='idee-muffin-pomme')"),false);
 });

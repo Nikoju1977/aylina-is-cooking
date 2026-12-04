@@ -10,3 +10,8 @@
 .recipe-detail summary { min-height: 44px; padding-block: 9px; color: var(--cyan); font-weight: 700; cursor: pointer; }
 .recipe-detail ul { margin-block: 8px; padding-inline-start: 22px; }
 .recipe-detail h4, .recipe-detail p { margin-block: 7px; }
+
+.chef-quick-ideas { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 4px 12px; }
+.chef-quick-ideas[hidden] { display: none; }
+.chef-quick-ideas p { width: 100%; color: var(--muted); font-size: .9rem; }
+.chef-quick-ideas button { min-height: 44px; margin: 0; padding: 6px 10px; font-size: .9rem; }
