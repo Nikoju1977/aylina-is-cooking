@@ -10,19 +10,19 @@
  const status=el('p','discovery-status');status.id='recipeCount';status.setAttribute('role','status');filter.append(label,cl,status);screen.insertBefore(filter,grid);
  const empty=el('section','recipe-empty');empty.id='recipeEmpty';empty.hidden=true;const why=el('p');const actions=el('div','recipe-empty-actions');const reset=el('button','','Effacer la recherche');reset.type='button';reset.onclick=()=>{search.value='';cat.value='';filterCards();};const chefButton=el('button','','Chercher une variante avec le chef');chefButton.type='button';chefButton.onclick=()=>{goTab('ia');$('adaptiveSearch').value=search.value;$('adaptiveCategory').value=cat.value;$('adaptiveSuggest').click();};actions.append(reset,chefButton);empty.append(why,actions);grid.after(empty);
  function filterCards(){let n=0;for(const card of grid.querySelectorAll('.rec-card')){const title=card.querySelector('.rec-titre').textContent,category=card.querySelector('.cat-tag').textContent;const match=(cat.value==='ig'?card.dataset.lowGi==='true':!cat.value||cat.value===category)&&recipeSearchMatches(title,search.value);card.hidden=!match;if(match)n++;}status.textContent=n+' recette(s) après exclusions et recherche.';empty.hidden=n!==0;why.textContent=(RECETTES.some(r=>(!cat.value||r.cat===cat.value)&&recipeSearchMatches(r.titre,search.value))||CHEF_RECIPES.some(r=>!adaptiveTitles.has(r.id)&&(cat.value==='ig'?lowGiInspired(r):!cat.value||r.cat===cat.value)&&recipeSearchMatches(r.title,search.value)))?'Les recettes correspondantes sont écartées par vos exclusions.':'Aucune recette du carnet ne correspond à cette recherche.';why.textContent+=' Vos exclusions restent actives.';}
- function openChef(recipe){goTab('ia');$('adaptiveSearch').value=recipe.title;$('adaptiveCategory').value=recipe.cat;$('adaptiveSuggest').click();}
+ function openChef(recipe){goTab('ia');$('adaptiveSearch').value=recipe.title;$('adaptiveCategory').value=recipe.cat;$('adaptiveSuggest').click();const status=$('adaptiveStatus');status.tabIndex=-1;status.focus({preventScroll:true});status.scrollIntoView({block:'start'});}
  // The adaptive catalog is displayed directly, without copying ingredient lists.
  const adaptiveTitles=new Set(['compote','riz']);
  function appendAdaptive(){
   for(const recipe of CHEF_RECIPES){
-   if(adaptiveTitles.has(recipe.id)||!chefChoices(recipe,foodExclusions,foodTerms))continue;
+   const choices=chefChoices(recipe,foodExclusions,foodTerms);if(adaptiveTitles.has(recipe.id)||!choices)continue;
    const card=el('div','rec-card');card.dataset.adaptive=recipe.id;card.dataset.lowGi=String(lowGiInspired(recipe));
    card.append(el('span','cat-tag',recipe.cat),el('div','rec-titre',recipe.title),el('p','','Proposition adaptative : vérifier ingrédients, traces et contamination croisée.'));
    const save=el('button','','Garder');save.type='button';
    const sync=()=>{save.disabled=favs.some(f=>f.text===recipe.title);save.textContent=save.disabled?'Enregistré':'Garder';};
    save.onclick=()=>{if(!favs.some(f=>f.text===recipe.title)){favs.unshift({text:recipe.title,date:new Date().toLocaleDateString()});persistFavs();}sync();};sync();
    const btn=el('button','','Adapter et calculer les portions');btn.type='button';btn.onclick=()=>openChef(recipe);
-   if(lowGiInspired(recipe))card.append(el('p','gi-unknown','Inspiration IG bas · recette non mesurée'));card.append(save,btn);grid.append(card);
+   if(lowGiInspired(recipe))card.append(el('p','gi-unknown','Inspiration IG bas · recette non mesurée'));appendRecipeDetail(card,recipe,choices);card.append(save,btn);grid.append(card);
   }
   if(grid.querySelector('.rec-card'))for(const node of [...grid.childNodes])if(node.nodeType===3)node.remove();
  }
