@@ -11,7 +11,7 @@ function initAdaptiveChef(){
   if(!Number.isSafeInteger(parts)||parts<1||parts>48){status.textContent='Choisissez de 1 à 48 portions entières.';return;}
   status.textContent='Chargement Ciqual…';
   try{
-   if(!catalog){const res=await fetch('data/ciqual-2025.json',{credentials:'same-origin'});if(!res.ok)throw Error('catalogue');const valid=validateCiqual(await res.json());extra=await loadNutrients(valid);catalog=new Map(valid.map(f=>[f[0],f]));}
+   if(!catalog)try{const valid=validateCiqual(await readNutritionAsset('data/ciqual-2025.json'));catalog=new Map(valid.map(f=>[f[0],f]));extra=await loadNutrients(valid);}catch{}
    if(id!==seq)return;let count=0,shown=0;
    const pantry=$('adaptivePantry').value.split(/[,;\n]/).map(s=>s.trim()).filter(Boolean);
    for(const recipe of CHEF_RECIPES){
@@ -19,8 +19,8 @@ function initAdaptiveChef(){
     const card=make('article');card.className='food-row';card.dataset.recipe=recipe.id;card.append(make('h3',recipe.title));
     let selected=choices.map(slot=>slot[0]);const out=make('div');out.className='chef-output';const selects=[];
     function calculate(){
-     out.replaceChildren();const result=chefCompute(recipe,selected,parts,catalog);
-     if(!result){out.append(make('p','Données insuffisantes : aucun total calculé.'));return;}
+     out.replaceChildren();const result=catalog&&chefCompute(recipe,selected,parts,catalog);
+     if(!result){appendChefFallback(out,recipe,selected,parts,fmt,preparation);return;}
      const ul=make('ul');for(const i of result.ingredients)ul.append(make('li',fmt(i.mass)+' g — '+i.name+' (Ciqual '+i.id+' : '+fmt(i.carbs)+' g glucides/100 g)'));
      const shopping=chefShopping(result.ingredients,pantry);const shoppingList=make('ul');for(const i of shopping)shoppingList.append(make('li',fmt(i.mass)+' g — '+i.name));const shop=make('details');shop.append(make('summary','Liste de courses indicative ('+shopping.length+' ingrédients)'),shoppingList,make('p','Vérifiez les quantités disponibles, les marques et les traces. Aucun contrôle de sécurité du placard.'));
      const nutrition=make('p',nutritionSummary(nutrientTotals(result.ingredients.map(i=>({...i,extra:extra?.get(i.id)})),parts)));nutrition.className='chef-nutrition';
@@ -36,9 +36,9 @@ function initAdaptiveChef(){
     expert.append(make('p','Copiez ce prompt dans un modèle local Ollama. Collez uniquement sa réponse JSON. Aucune connexion au modèle depuis Aylina.'),prompt,input,apply,notice);
     card.append(out,expert);calculate();list.append(card);
    }
-   $('adaptiveMore').hidden=count<=limit;status.textContent=count?shown+' sur '+count+' propositions après filtrage indicatif — ANSES Ciqual 2025.':'Aucune proposition retenue. Ne levez pas les exclusions.';
+   $('adaptiveMore').hidden=count<=limit;status.textContent=count?shown+' sur '+count+' propositions après filtrage indicatif — '+(catalog?'ANSES Ciqual 2025.':'Calcul nutritionnel indisponible.'):'Aucune proposition retenue. Ne levez pas les exclusions.';
   }catch(e){if(id===seq)status.textContent='Catalogue indisponible : aucune estimation proposée.';}
  }
- $('adaptiveSuggest').onclick=()=>generate();$('adaptiveMore').onclick=()=>{limit+=12;generate(true);};$('adaptiveParts').addEventListener('input',clear);$('adaptiveSearch').addEventListener('input',clear);$('adaptivePantry').addEventListener('input',clear);$('adaptiveCategory').addEventListener('change',clear);document.addEventListener('aylina:food-profile',clear);
+ $('adaptiveSuggest').onclick=()=>{generate();status.tabIndex=-1;status.focus({preventScroll:true});status.scrollIntoView({block:'start'});};$('adaptiveMore').onclick=()=>{limit+=12;generate(true);};$('adaptiveParts').addEventListener('input',clear);$('adaptiveSearch').addEventListener('input',clear);$('adaptivePantry').addEventListener('input',clear);$('adaptiveCategory').addEventListener('change',clear);document.addEventListener('aylina:food-profile',clear);
 }
 initAdaptiveChef();

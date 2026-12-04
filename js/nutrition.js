@@ -11,9 +11,17 @@ function validateNutrients(data,catalog){
  }
  return result;
 }
+async function readNutritionAsset(path){
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),3000);
+ try{
+  const res=await fetch(path,{credentials:'same-origin',redirect:'error',signal:controller.signal});
+  if(!res.ok)throw Error('Catalogue');
+  return await res.json();
+ }finally{clearTimeout(timeout);}
+}
 let nutrientPromise=null;
 function loadNutrients(catalog){
- if(!nutrientPromise)nutrientPromise=fetch('data/ciqual-nutrients.json',{credentials:'same-origin',redirect:'error'}).then(r=>{if(!r.ok)throw Error('Catalogue');return r.json();}).then(d=>validateNutrients(d,catalog)).catch(()=>{nutrientPromise=null;return null;});
+ if(!nutrientPromise)nutrientPromise=readNutritionAsset('data/ciqual-nutrients.json').then(d=>validateNutrients(d,catalog)).catch(()=>{nutrientPromise=null;return null;});
  return nutrientPromise;
 }
 function nutrientTotals(rows,parts){
