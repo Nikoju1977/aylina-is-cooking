@@ -1,0 +1,18 @@
+.pantry-open { margin-inline-start: 8px; }
+#pantryDialog {
+ position: fixed; inset: 0; margin: auto; width: min(560px, calc(100% - 24px));
+ max-height: 85vh; overflow-y: auto; padding: 18px; border: 1px solid #977450;
+ border-radius: 20px; background: #fffaf0; color: #342516; line-height: 1.5;
+}
+#pantryDialog::backdrop { background: rgb(0 0 0 / 65%); }
+#pantryDialog h2, #pantryDialog p, #pantryDialog label { margin-bottom: 10px; }
+#pantryDialog label, #pantryDialog input { display: block; }
+#pantryDialog :is(input,button) {
+ min-height: 44px; margin-block: 4px; padding: 7px 12px; font: inherit;
+ color: #342516; background: #fff3dc; border: 1px solid #977450; border-radius: 10px;
+}
+#pantryDialog input { width: 100%; font-size: 16px; }
+#pantryDialog button { margin-inline-end: 8px; cursor: pointer; }
+#pantryDialog :focus-visible { outline: 3px solid #376ba4; outline-offset: 3px; }
+#pantryResults article { padding: 10px; margin-block: 8px; border: 1px solid #977450; border-radius: 12px; }
+#pantryResults ul { padding-inline-start: 24px; }

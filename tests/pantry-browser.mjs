@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+const {chromium,devices}=await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href);
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
+try{
+ const page=await browser.newPage(devices['iPhone 13']);
+ const errors=[];
+ page.on('pageerror',err=>errors.push(String(err)));
+ await page.goto('http://127.0.0.1:4173/');
+ const open=page.getByRole('button',{name:'Avec ce que j’ai'});
+ await open.tap();
+ const dialog=page.getByRole('dialog',{name:'Avec ce que j’ai'});
+ const field=dialog.getByLabel('Ingrédients disponibles');
+ await field.fill('bananes, farine de riz, huile de colza');
+ await dialog.getByRole('button',{name:'Trouver des recettes'}).tap();
+ assert.match(await dialog.locator('article').first().innerText(),/0 à ajouter/);
+ const first=dialog.locator('article[data-recipe=galettes]');
+ assert.match(await first.innerText(),/0 à ajouter/);
+ await first.getByText('Ingrédients et préparation').tap();
+ assert.match(await first.innerText(),/120 g · Banane/);
+ await dialog.getByLabel('Nombre de portions').fill('6');
+ await first.getByText('Ingrédients et préparation').tap();
+ assert.match(await first.innerText(),/180 g · Banane/);
+ await field.fill('farine');
+ assert.equal(await dialog.locator('article').count(),0);
+ await dialog.getByRole('button',{name:'Trouver des recettes'}).tap();
+ assert.match(await dialog.getByRole('status').innerText(),/Non reconnus : farine/);
+ await dialog.getByRole('button',{name:'Fermer'}).tap();
+ assert.equal(await dialog.isVisible(),false);
+ assert.deepEqual(errors,[]);
+ console.log('Pantry home action, ranked result, serving changes and unknown ingredients verified.');
+}finally{await browser.close();}
