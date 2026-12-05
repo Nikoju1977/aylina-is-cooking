@@ -12,6 +12,7 @@ function appendRecipeDetail(card,recipe,choices){
  }
  detail.append(ingredients,make('h4','Préparation'),make('p',recipe.steps),
   make('p','Vérifiez les étiquettes, les traces et les quantités. Ce filtre ne garantit pas l’absence d’allergènes.'));
+ if(recipe.collection==='glycemic-balance'){const a=make('a','Repères nutritionnels : Afis');a.href=GLYCEMIC_BALANCE_SOURCE;a.target='_blank';a.rel='noopener noreferrer';detail.append(make('p','Collection originale : IG, CG et réponse individuelle non mesurés. Aucun effet garanti.'),a);}
  if(recipe.openLicense===OPEN_CULINARY_LICENSE){
   const source=make('a','Niko Studio Design · CC BY 4.0');
   source.href=OPEN_CULINARY_LICENSE;source.target='_blank';source.rel='noopener noreferrer';
@@ -34,7 +35,7 @@ function appendChefFallback(out,recipe,selected,parts,format,preparation){
 function showChefEmpty(status,list,suggest){
  const search=document.getElementById('adaptiveSearch'),type=document.getElementById('adaptiveCategory');
  const query=search.value.trim();
- const inCategory=r=>type.value==='ig'?lowGiInspired(r):!type.value||r.cat===type.value;
+ const inCategory=r=>chefCategoryMatches(r,type.value);
  const matches=CHEF_RECIPES.some(r=>inCategory(r)&&recipeSearchMatches(r.title,query));
  status.textContent=matches?'Aucune proposition retenue avec vos exclusions. Ne les levez pas pour obtenir un résultat.':
   'Aucune proposition ne correspond à cette recherche dans le catalogue. Le Chef ne crée pas une recette à partir d’un mot.';
