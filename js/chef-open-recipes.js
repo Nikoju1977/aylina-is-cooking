@@ -34,3 +34,346 @@ const OPEN_CULINARY_RECIPES=[
 for(const [id,title,foods,steps] of OPEN_CULINARY_RECIPES){
  CHEF_RECIPES.push({id:'libre-'+id,title,cat:'Salé',parts:4,slots:foods.map(food=>[food]),steps,giEvidence:'not-assessed',openLicense:OPEN_CULINARY_LICENSE});
 }
+
+// Original Aylina collection; not reproduced from any book; no measured recipe GI.
+const GLYCEMIC_BALANCE_SOURCE='https://www.afis.org/La-methode-Glucose-Goddess-pour-gerer-sa-glycemie';
+const GLYCEMIC_BALANCE_RECIPES=[
+ [
+  "matin-omelette",
+  "Petit-déjeuner : omelette aux épinards et tomates",
+  "Salé",
+  2,
+  [
+   [
+    "egg",
+    200
+   ],
+   [
+    "spinach",
+    120
+   ],
+   [
+    "tomato",
+    140
+   ],
+   [
+    "oil",
+    8
+   ]
+  ],
+  "Réchauffer les épinards cuits et faire revenir la tomate en dés dans l’huile. Verser les œufs battus et cuire à feu doux jusqu’à ce que l’ensemble soit pris et entièrement cuit."
+ ],
+ [
+  "matin-tofu",
+  "Petit-déjeuner : tofu brouillé aux champignons",
+  "Salé",
+  2,
+  [
+   [
+    "tofu",
+    240
+   ],
+   [
+    "mushroom",
+    160
+   ],
+   [
+    "redpepper",
+    100
+   ],
+   [
+    "oil",
+    10
+   ]
+  ],
+  "Faire revenir le poivron lavé et épépiné dans l’huile. Émietter le tofu, ajouter les champignons déjà poêlés et chauffer à cœur en remuant."
+ ],
+ [
+  "matin-oeuf",
+  "Petit-déjeuner : œufs durs, concombre et pois chiches",
+  "Salé",
+  2,
+  [
+   [
+    "boiledegg",
+    200
+   ],
+   [
+    "cucumber",
+    160
+   ],
+   [
+    "chickpeas",
+    160
+   ],
+   [
+    "lemon",
+    15
+   ],
+   [
+    "oil",
+    8
+   ]
+  ],
+  "Laver le concombre, écaler les œufs durs et égoutter les pois chiches cuits. Couper en morceaux, mélanger avec le citron et l’huile. Servir immédiatement."
+ ],
+ [
+  "matin-galette",
+  "Petit-déjeuner : galettes de lentilles et courgette",
+  "Salé",
+  2,
+  [
+   [
+    "lentils",
+    220
+   ],
+   [
+    "zucchini",
+    160
+   ],
+   [
+    "egg",
+    100
+   ],
+   [
+    "rice",
+    25
+   ],
+   [
+    "oil",
+    10
+   ]
+  ],
+  "Râper et essorer la courgette lavée. Écraser les lentilles cuites, incorporer l’œuf et la farine. Former de petites galettes minces et cuire les deux faces jusqu’à cuisson complète du centre."
+ ],
+ [
+  "entree-crudites",
+  "Entrée : carotte, radis et concombre au citron",
+  "Salé",
+  2,
+  [
+   [
+    "carrot",
+    120
+   ],
+   [
+    "radish",
+    100
+   ],
+   [
+    "cucumber",
+    150
+   ],
+   [
+    "lemon",
+    20
+   ],
+   [
+    "oil",
+    10
+   ]
+  ],
+  "Laver les légumes, râper les carottes et émincer radis et concombre. Assaisonner avec le jus de citron et l’huile juste avant de servir."
+ ],
+ [
+  "entree-chou",
+  "Entrée : chou-fleur tiède et poivron",
+  "Salé",
+  2,
+  [
+   [
+    "cauliflower",
+    220
+   ],
+   [
+    "redpepper",
+    120
+   ],
+   [
+    "parsley",
+    8
+   ],
+   [
+    "oil",
+    10
+   ],
+   [
+    "lemon",
+    15
+   ]
+  ],
+  "Cuire les fleurettes de chou-fleur à la vapeur. Laver et détailler le poivron, ciseler le persil. Mélanger avec citron et huile."
+ ],
+ [
+  "plat-saumon",
+  "Saumon, brocoli et quinoa citronné",
+  "Salé",
+  2,
+  [
+   [
+    "salmon",
+    260
+   ],
+   [
+    "broccoli",
+    300
+   ],
+   [
+    "quinoa",
+    200
+   ],
+   [
+    "oil",
+    10
+   ],
+   [
+    "lemon",
+    20
+   ]
+  ],
+  "Cuire le brocoli à la vapeur jusqu’à tendreté. Réchauffer à cœur le saumon déjà entièrement cuit et le quinoa cuit, conservés correctement. Servir avec citron et huile ; vérifier les arêtes."
+ ],
+ [
+  "plat-poulet",
+  "Poulet, riz complet et poivron rôti",
+  "Salé",
+  2,
+  [
+   [
+    "chicken",
+    260
+   ],
+   [
+    "brownrice",
+    220
+   ],
+   [
+    "redpepper",
+    250
+   ],
+   [
+    "onion",
+    60
+   ],
+   [
+    "oil",
+    10
+   ]
+  ],
+  "Couper le poivron lavé et l’oignon en lanières, rôtir à 190 °C jusqu’à tendreté. Réchauffer à cœur le poulet déjà entièrement cuit et le riz cuit, conservés correctement. Assembler."
+ ],
+ [
+  "plat-tofu",
+  "Tofu doré, lentilles et aubergine rôtie",
+  "Salé",
+  2,
+  [
+   [
+    "tofu",
+    240
+   ],
+   [
+    "lentils",
+    220
+   ],
+   [
+    "aubergine",
+    240
+   ],
+   [
+    "oil",
+    10
+   ],
+   [
+    "lemon",
+    20
+   ]
+  ],
+  "Dorer les dés de tofu dans l’huile. Ajouter les lentilles cuites et l’aubergine déjà rôtie, réchauffer à cœur. Terminer avec le citron."
+ ],
+ [
+  "plat-haricots",
+  "Bol de haricots rouges, épinards et patate douce",
+  "Salé",
+  2,
+  [
+   [
+    "redbeans",
+    220
+   ],
+   [
+    "spinach",
+    200
+   ],
+   [
+    "cookedsweet",
+    200
+   ],
+   [
+    "oil",
+    10
+   ],
+   [
+    "lemon",
+    15
+   ]
+  ],
+  "Utiliser des haricots rouges complètement cuits et égouttés, jamais secs ou insuffisamment cuits. Réchauffer à cœur avec les épinards et les dés de patate douce déjà cuits. Ajouter huile et citron."
+ ],
+ [
+  "dessert-cacao",
+  "Crème de tofu soyeuse au cacao et framboises",
+  "Chocolat",
+  2,
+  [
+   [
+    "tofu",
+    240
+   ],
+   [
+    "cocoa",
+    12
+   ],
+   [
+    "raspberry",
+    120
+   ],
+   [
+    "water",
+    40
+   ]
+  ],
+  "Mixer le tofu nature prêt à consommer avec le cacao et l’eau jusqu’à obtenir une crème. Répartir dans deux coupelles, garnir de framboises lavées et réfrigérer rapidement."
+ ],
+ [
+  "dessert-pomme",
+  "Pomme rôtie à la cannelle, crème de tofu",
+  "Fruit",
+  2,
+  [
+   [
+    "apple",
+    240
+   ],
+   [
+    "tofu",
+    180
+   ],
+   [
+    "cinnamon",
+    1
+   ],
+   [
+    "water",
+    25
+   ]
+  ],
+  "Couper la pomme épluchée, mélanger avec la cannelle et rôtir à 180 °C jusqu’à tendreté. Mixer le tofu nature prêt à consommer avec l’eau et servir avec la pomme tiède."
+ ]
+];
+for(const [id,title,cat,parts,foods,steps] of GLYCEMIC_BALANCE_RECIPES){
+ CHEF_RECIPES.push({id:'equilibre-'+id,title,cat,parts,slots:foods.map(food=>[food]),steps,collection:'glycemic-balance',giEvidence:'not-assessed',openLicense:OPEN_CULINARY_LICENSE});
+}
+function chefCategoryMatches(recipe,category){
+ return category==='ig'?lowGiInspired(recipe):category==='equilibre'?recipe.collection==='glycemic-balance':category==='libre'?Boolean(recipe.openLicense):!category||recipe.cat===category;
+}
